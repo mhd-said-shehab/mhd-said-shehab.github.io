@@ -451,3 +451,129 @@
         animation: none !important;
     }
 }
+
+/* ==========================================================
+   11. PROFESSIONAL ROLE TYPEWRITER ANIMATION
+========================================================== */
+
+/* Accessible text for screen readers. */
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* Professional title container */
+
+.hero-role-block {
+    margin-bottom: 10px;
+    animation-delay: 160ms;
+}
+
+.hero-role-block .hero-role {
+    margin-bottom: 4px;
+}
+
+
+/* Reserve enough space for every rotating title. */
+
+.role-stage {
+    display: grid;
+    width: 100%;
+}
+
+.role-measure,
+.role-output {
+    grid-area: 1 / 1;
+    min-width: 0;
+}
+
+.role-measure {
+    visibility: hidden;
+    padding-inline-end: 0.35em;
+}
+
+.role-output {
+    overflow-wrap: anywhere;
+}
+
+
+/* Titanium blue typing cursor */
+
+#role-text::after {
+    content: "";
+    display: none;
+
+    width: 2px;
+    height: 0.9em;
+
+    margin-inline-start: 0.18em;
+
+    background-color: var(--color-accent);
+    vertical-align: -0.05em;
+}
+
+.is-typing #role-text::after {
+    display: inline-block;
+    animation: typing-cursor 800ms step-end infinite;
+}
+
+
+/* Cursor blinking effect */
+
+@keyframes typing-cursor {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+
+/* Animation control */
+
+.role-control {
+    min-height: 32px;
+    padding: 4px 0;
+
+    background: transparent;
+    border: 0;
+
+    color: var(--color-muted);
+    font-family: var(--font-primary);
+    font-size: 0.7rem;
+
+    transition: color var(--transition);
+}
+
+.role-control:hover,
+.role-control:focus-visible {
+    color: var(--color-accent);
+}
+
+
+/* Reduced-motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .is-typing #role-text::after {
+        display: none;
+        animation: none;
+    }
+
+    .role-control {
+        transition: none;
+    }
+}
