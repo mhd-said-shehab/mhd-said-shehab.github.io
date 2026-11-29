@@ -10,13 +10,13 @@
             "category": "technical",
             "categoryLabel": "Technical Development",
             "icon": "globe",
-            "description": "Foundational learning in HTML and the structure of web pages.",
+            "description": "Foundational training in HTML, web page structure and semantic markup.",
             "skills": [
                 "HTML",
                 "Web Development",
                 "Semantic HTML"
             ],
-            "credentialUrl": null,
+            "credentialUrl": "https://github.com/mhd-said-shehab/certificates/blob/main/credentials/cisco/html-essentials.pdf",
             "featured": true
         },
         {
@@ -28,13 +28,13 @@
             "category": "technical",
             "categoryLabel": "Technical Development",
             "icon": "terminal",
-            "description": "Foundational learning in Linux operating systems and command-line environments.",
+            "description": "Foundational training in Linux operating systems and command-line environments.",
             "skills": [
                 "Linux",
                 "Operating Systems",
                 "Command Line"
             ],
-            "credentialUrl": null,
+            "credentialUrl": "https://github.com/mhd-said-shehab/certificates/blob/main/credentials/linkedin-learning/introduction-to-linux.pdf",
             "featured": true
         },
         {
@@ -46,13 +46,13 @@
             "category": "technical",
             "categoryLabel": "Technical Development",
             "icon": "terminal",
-            "description": "Introduction to shell scripting and command-line automation in Linux environments.",
+            "description": "Training in Linux shell scripting and command-line automation.",
             "skills": [
                 "Linux",
                 "Shell Scripting",
                 "Automation"
             ],
-            "credentialUrl": null,
+            "credentialUrl": "https://github.com/mhd-said-shehab/certificates/blob/main/credentials/linkedin-learning/learning-linux-shell-scripting.pdf",
             "featured": true
         },
         {
@@ -64,13 +64,13 @@
             "category": "technical",
             "categoryLabel": "Technical Development",
             "icon": "monitor",
-            "description": "Foundational learning in Raspberry Pi hardware and computing environments.",
+            "description": "Foundational training in Raspberry Pi hardware and Internet of Things concepts.",
             "skills": [
                 "Raspberry Pi",
                 "Hardware",
-                "Linux"
+                "Internet of Things (IoT)"
             ],
-            "credentialUrl": null,
+            "credentialUrl": "https://github.com/mhd-said-shehab/certificates/blob/main/credentials/linkedin-learning/raspberry-pi-essential-training.pdf",
             "featured": true
         },
         {
@@ -82,13 +82,13 @@
             "category": "professional",
             "categoryLabel": "Professional Development",
             "icon": "users",
-            "description": "Professional development focused on communication and building effective workplace relationships.",
+            "description": "Professional development focused on building effective business relationships and workplace communication.",
             "skills": [
                 "Communication",
-                "Professional Relationships",
+                "Business Relationships",
                 "Collaboration"
             ],
-            "credentialUrl": null,
+            "credentialUrl": "https://github.com/mhd-said-shehab/certificates/blob/main/credentials/linkedin-learning/building-business-relationships.pdf",
             "featured": true
         },
         {
@@ -100,13 +100,13 @@
             "category": "professional",
             "categoryLabel": "Professional Development",
             "icon": "award",
-            "description": "Personal and professional development focused on motivation, goal setting and continuous improvement.",
+            "description": "Professional development focused on persistence, self-motivation and effective self-management.",
             "skills": [
                 "Self-Motivation",
-                "Personal Development",
-                "Goal Setting"
+                "Persistence",
+                "Self-Management"
             ],
-            "credentialUrl": null,
+            "credentialUrl": "https://github.com/mhd-said-shehab/certificates/blob/main/credentials/linkedin-learning/mastering-self-motivation-2020.pdf",
             "featured": true
         }
     ]
