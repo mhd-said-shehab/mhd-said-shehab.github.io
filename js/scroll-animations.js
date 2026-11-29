@@ -11,11 +11,11 @@
    05. Dynamic Project Content Detection
    06. Technical Skills Animations
    07. Education & Experience Animations
-   08. Initialization
+   08. Certificate Animations
+   09. Initialization
 ========================================================== */
 
 "use strict";
-
 
 (function () {
 
@@ -32,7 +32,6 @@
     const registeredElements = new WeakSet();
 
     let revealObserver = null;
-
 
     /* ======================================================
        02. ANIMATION REGISTRATION
@@ -72,7 +71,6 @@
         element.classList.add("scroll-reveal");
     }
 
-
     /**
      * Register multiple elements with staggered timing.
      */
@@ -94,14 +92,9 @@
                 360
             );
 
-            registerReveal(
-                element,
-                direction,
-                delay
-            );
+            registerReveal(element, direction, delay);
         });
     }
-
 
     /**
      * Reveal an element and stop observing it.
@@ -113,7 +106,6 @@
 
         revealObserver.unobserve(element);
     }
-
 
     /**
      * Handle elements entering the viewport.
@@ -131,7 +123,6 @@
         });
     }
 
-
     /* ======================================================
        03. ABOUT ME ANIMATIONS
     ====================================================== */
@@ -147,16 +138,10 @@
             65
         );
 
-
         // Academic achievements:
         // reveal with a subtle upward movement.
 
-        registerGroup(
-            ".about-stats .stat-item",
-            "up",
-            120
-        );
-
+        registerGroup(".about-stats .stat-item", "up", 120);
 
         // Technical focus heading.
 
@@ -165,16 +150,10 @@
             "up"
         );
 
-
         // Technical focus entries:
         // reveal from the left with staggered timing.
 
-        registerGroup(
-            ".focus-timeline .focus-item",
-            "left",
-            110
-        );
-
+        registerGroup(".focus-timeline .focus-item", "left", 110);
 
         // Animate the vertical timeline independently.
 
@@ -196,7 +175,6 @@
             );
         }
     }
-
 
     /* ======================================================
        04. FEATURED PROJECT ANIMATIONS
@@ -222,7 +200,6 @@
                 "project-reversed"
             );
 
-
             // Match animation direction to the
             // project's alternating desktop layout.
 
@@ -234,21 +211,11 @@
                 ? "left"
                 : "right";
 
+            registerReveal(content, contentDirection, 0);
 
-            registerReveal(
-                content,
-                contentDirection,
-                0
-            );
-
-            registerReveal(
-                visual,
-                visualDirection,
-                140
-            );
+            registerReveal(visual, visualDirection, 140);
         });
     }
-
 
     /* ======================================================
        05. DYNAMIC PROJECT CONTENT DETECTION
@@ -271,11 +238,9 @@
             return;
         }
 
-
         // Register any projects that already exist.
 
         registerProjectAnimations();
-
 
         // Leave dynamically added content visible if
         // MutationObserver is unavailable.
@@ -283,7 +248,6 @@
         if (!("MutationObserver" in window)) {
             return;
         }
-
 
         const projectObserver = new MutationObserver(
             mutations => {
@@ -300,7 +264,6 @@
             }
         );
 
-
         projectObserver.observe(
             projectsContainer,
             {
@@ -310,11 +273,9 @@
         );
     }
 
-
     /* ======================================================
        06. TECHNICAL SKILLS ANIMATIONS
     ====================================================== */
-
 
     /* ------------------------------------------------------
        06.1. Skill Card Registration
@@ -324,12 +285,7 @@
 
         // Technical skill cards.
 
-        registerGroup(
-            "#skills-content .skill-card",
-            "up",
-            90
-        );
-
+        registerGroup("#skills-content .skill-card", "up", 90);
 
         // Currently Learning introduction.
 
@@ -341,16 +297,10 @@
             0
         );
 
-
         // Individual learning groups.
 
-        registerGroup(
-            "#skills-content .learning-card",
-            "up",
-            100
-        );
+        registerGroup("#skills-content .learning-card", "up", 100);
     }
-
 
     /* ------------------------------------------------------
        06.2. Dynamic Skills Content Detection
@@ -366,18 +316,15 @@
             return;
         }
 
-
         // Register skills that already exist.
 
         registerSkillsAnimations();
-
 
         // Progressive enhancement for older browsers.
 
         if (!("MutationObserver" in window)) {
             return;
         }
-
 
         const skillsObserver = new MutationObserver(
             mutations => {
@@ -394,7 +341,6 @@
             }
         );
 
-
         skillsObserver.observe(
             skillsContainer,
             {
@@ -404,11 +350,9 @@
         );
     }
 
-
     /* ======================================================
        07. EDUCATION & EXPERIENCE ANIMATIONS
     ====================================================== */
-
 
     /* ------------------------------------------------------
        07.1. Journey Animation Registration
@@ -423,12 +367,7 @@
 
         // Education and Experience column headings.
 
-        registerGroup(
-            "#journey-content .journey-column-header",
-            "up",
-            100
-        );
-
+        registerGroup("#journey-content .journey-column-header", "up", 100);
 
         // Education timeline entries.
 
@@ -441,7 +380,6 @@
             const isPlanned = entry.classList.contains(
                 "journey-item-planned"
             );
-
 
             // Planned education uses a subtle fade.
             // Current and completed education reveal
@@ -456,24 +394,14 @@
                 360
             );
 
-            registerReveal(
-                entry,
-                direction,
-                delay
-            );
+            registerReveal(entry, direction, delay);
         });
-
 
         // Professional Experience timeline entries:
         // reveal from the right.
 
-        registerGroup(
-            "#journey-content .journey-experience .journey-item",
-            "right",
-            120
-        );
+        registerGroup("#journey-content .journey-experience .journey-item", "right", 120);
     }
-
 
     /* ------------------------------------------------------
        07.2. Dynamic Journey Content Detection
@@ -494,11 +422,9 @@
             return;
         }
 
-
         // Register any existing timeline entries.
 
         registerJourneyAnimations();
-
 
         // Keep dynamically added content visible
         // if MutationObserver is unavailable.
@@ -506,7 +432,6 @@
         if (!("MutationObserver" in window)) {
             return;
         }
-
 
         // Detect newly inserted Journey content.
 
@@ -525,7 +450,6 @@
             }
         );
 
-
         journeyObserver.observe(
             journeyContainer,
             {
@@ -535,9 +459,72 @@
         );
     }
 
+    /* ======================================================
+       08. CERTIFICATE ANIMATIONS
+    ====================================================== */
+
+    /* ------------------------------------------------------
+       08.1. Certificate Animation Registration
+    ------------------------------------------------------ */
+
+    function registerCertificateAnimations() {
+
+        registerGroup("#certificates-content .certificate-card", "up", 100);
+
+        registerReveal(
+            document.querySelector(
+                "#certificates-content .certificates-footer"
+            ),
+            "up",
+            100
+        );
+    }
+
+    /* ------------------------------------------------------
+       08.2. Dynamic Certificate Content Detection
+    ------------------------------------------------------ */
+
+    function observeDynamicCertificates() {
+
+        const certificatesContainer = document.getElementById(
+            "certificates-content"
+        );
+
+        if (!certificatesContainer) {
+            return;
+        }
+
+        // Register existing cards before watching for new content.
+
+        registerCertificateAnimations();
+
+        if (!("MutationObserver" in window)) {
+            return;
+        }
+
+        const certificatesObserver = new MutationObserver(
+            mutations => {
+                const hasNewContent = mutations.some(
+                    mutation => mutation.addedNodes.length > 0
+                );
+
+                if (hasNewContent) {
+                    registerCertificateAnimations();
+                }
+            }
+        );
+
+        certificatesObserver.observe(
+            certificatesContainer,
+            {
+                childList: true,
+                subtree: true
+            }
+        );
+    }
 
     /* ======================================================
-       08. INITIALIZATION
+       09. INITIALIZATION
     ====================================================== */
 
     function initializeScrollAnimations() {
@@ -549,7 +536,6 @@
             return;
         }
 
-
         // Respect the visitor's accessibility preference.
 
         const prefersReducedMotion = window.matchMedia(
@@ -559,7 +545,6 @@
         if (prefersReducedMotion.matches) {
             return;
         }
-
 
         // Create the shared scroll animation observer.
 
@@ -571,20 +556,13 @@
             }
         );
 
-
         // About Me section.
 
         registerAboutAnimations();
 
-
         // Shared section headings.
 
-        registerGroup(
-            ".section-heading",
-            "up",
-            0
-        );
-
+        registerGroup(".section-heading", "up", 0);
 
         // Featured Projects section.
 
@@ -595,25 +573,21 @@
             "up"
         );
 
-
         // Technical Skills section.
 
         observeDynamicSkills();
-
 
         // Education & Experience section.
 
         observeDynamicJourney();
 
+        // Certificates & Professional Development section.
+
+        observeDynamicCertificates();
 
         // Contact section.
 
-        registerGroup(
-            ".contact-section .container > *",
-            "up",
-            100
-        );
-
+        registerGroup(".contact-section .container > *", "up", 100);
 
         // Keep keyboard-focused content visible.
 
@@ -629,7 +603,6 @@
             }
         });
     }
-
 
     // Initialize after the HTML document is available.
 
@@ -647,7 +620,6 @@
     }
 
 })();
-
 
 /* ==========================================================
    END OF SCROLL ANIMATION SYSTEM

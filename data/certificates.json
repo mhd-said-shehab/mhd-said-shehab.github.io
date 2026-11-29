@@ -1,0 +1,113 @@
+{
+    "repositoryUrl": "https://github.com/mhd-said-shehab/certificates",
+    "certificates": [
+        {
+            "id": "html-essentials",
+            "title": "HTML Essentials",
+            "issuer": "Cisco Networking Academy",
+            "issuerShort": "Cisco",
+            "completionDate": "2025-11-04",
+            "category": "technical",
+            "categoryLabel": "Technical Development",
+            "icon": "globe",
+            "description": "Foundational learning in HTML and the structure of web pages.",
+            "skills": [
+                "HTML",
+                "Web Development",
+                "Semantic HTML"
+            ],
+            "credentialUrl": null,
+            "featured": true
+        },
+        {
+            "id": "introduction-to-linux",
+            "title": "Introduction to Linux",
+            "issuer": "LinkedIn Learning",
+            "issuerShort": "LinkedIn",
+            "completionDate": "2026-01-08",
+            "category": "technical",
+            "categoryLabel": "Technical Development",
+            "icon": "terminal",
+            "description": "Foundational learning in Linux operating systems and command-line environments.",
+            "skills": [
+                "Linux",
+                "Operating Systems",
+                "Command Line"
+            ],
+            "credentialUrl": null,
+            "featured": true
+        },
+        {
+            "id": "learning-linux-shell-scripting",
+            "title": "Learning Linux Shell Scripting",
+            "issuer": "LinkedIn Learning",
+            "issuerShort": "LinkedIn",
+            "completionDate": "2026-03-02",
+            "category": "technical",
+            "categoryLabel": "Technical Development",
+            "icon": "terminal",
+            "description": "Introduction to shell scripting and command-line automation in Linux environments.",
+            "skills": [
+                "Linux",
+                "Shell Scripting",
+                "Automation"
+            ],
+            "credentialUrl": null,
+            "featured": true
+        },
+        {
+            "id": "raspberry-pi-essential-training",
+            "title": "Raspberry Pi Essential Training",
+            "issuer": "LinkedIn Learning",
+            "issuerShort": "LinkedIn",
+            "completionDate": "2026-03-25",
+            "category": "technical",
+            "categoryLabel": "Technical Development",
+            "icon": "monitor",
+            "description": "Foundational learning in Raspberry Pi hardware and computing environments.",
+            "skills": [
+                "Raspberry Pi",
+                "Hardware",
+                "Linux"
+            ],
+            "credentialUrl": null,
+            "featured": true
+        },
+        {
+            "id": "building-business-relationships",
+            "title": "Building Business Relationships",
+            "issuer": "LinkedIn Learning",
+            "issuerShort": "LinkedIn",
+            "completionDate": "2026-09-21",
+            "category": "professional",
+            "categoryLabel": "Professional Development",
+            "icon": "users",
+            "description": "Professional development focused on communication and building effective workplace relationships.",
+            "skills": [
+                "Communication",
+                "Professional Relationships",
+                "Collaboration"
+            ],
+            "credentialUrl": null,
+            "featured": true
+        },
+        {
+            "id": "mastering-self-motivation-2020",
+            "title": "Mastering Self-Motivation (2020)",
+            "issuer": "LinkedIn Learning",
+            "issuerShort": "LinkedIn",
+            "completionDate": "2026-10-14",
+            "category": "professional",
+            "categoryLabel": "Professional Development",
+            "icon": "award",
+            "description": "Personal and professional development focused on motivation, goal setting and continuous improvement.",
+            "skills": [
+                "Self-Motivation",
+                "Personal Development",
+                "Goal Setting"
+            ],
+            "credentialUrl": null,
+            "featured": true
+        }
+    ]
+}

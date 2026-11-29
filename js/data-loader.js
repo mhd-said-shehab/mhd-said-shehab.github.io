@@ -15,7 +15,10 @@
    09. Education & Experience Components
    10. Journey Rendering
    11. Asynchronous Journey Data Loading
-   12. Initialization
+   12. Certificate Components
+   13. Certificate Rendering
+   14. Asynchronous Certificate Data Loading
+   15. Initialization
 ========================================================== */
 
 "use strict";
@@ -28,7 +31,8 @@
 const portfolioDataConfig = {
     projectsPath: "data/projects.json",
     skillsPath: "data/skills.json",
-    journeyPath: "data/journey.json"
+    journeyPath: "data/journey.json",
+    certificatesPath: "data/certificates.json"
 };
 
 
@@ -120,8 +124,7 @@ function isValidProject(project) {
 function createProjectMetadata(project, index) {
 
     const metadata = createPortfolioElement(
-        "div",
-        "project-metadata"
+        "div", "project-metadata"
     );
 
     const number = String(index + 1).padStart(2, "0");
@@ -151,8 +154,7 @@ function createProjectMetadata(project, index) {
 function createProjectTechnologies(technologies) {
 
     const list = createPortfolioElement(
-        "ul",
-        "project-technologies"
+        "ul", "project-technologies"
     );
 
     technologies.forEach(technology => {
@@ -162,9 +164,7 @@ function createProjectTechnologies(technologies) {
         }
 
         const item = createPortfolioElement(
-            "li",
-            "project-technology",
-            technology
+            "li", "project-technology", technology
         );
 
         list.appendChild(item);
@@ -181,19 +181,15 @@ function createProjectTechnologies(technologies) {
 function createProjectFeatures(features) {
 
     const wrapper = createPortfolioElement(
-        "div",
-        "project-features"
+        "div", "project-features"
     );
 
     const heading = createPortfolioElement(
-        "h4",
-        "project-features-heading",
-        "Key Features"
+        "h4", "project-features-heading", "Key Features"
     );
 
     const list = createPortfolioElement(
-        "ul",
-        "project-feature-list"
+        "ul", "project-feature-list"
     );
 
     features.forEach(feature => {
@@ -203,9 +199,7 @@ function createProjectFeatures(features) {
         }
 
         const item = createPortfolioElement(
-            "li",
-            "project-feature",
-            feature
+            "li", "project-feature", feature
         );
 
         list.appendChild(item);
@@ -224,13 +218,11 @@ function createProjectFeatures(features) {
 function createProjectStatus(status) {
 
     const wrapper = createPortfolioElement(
-        "div",
-        "project-status"
+        "div", "project-status"
     );
 
     const indicator = createPortfolioElement(
-        "span",
-        "project-status-dot"
+        "span", "project-status-dot"
     );
 
     indicator.setAttribute("aria-hidden", "true");
@@ -254,8 +246,7 @@ function createProjectStatus(status) {
 function createProjectActions(project) {
 
     const actions = createPortfolioElement(
-        "div",
-        "project-actions"
+        "div", "project-actions"
     );
 
     const repositoryUrl = getSafeExternalUrl(
@@ -269,9 +260,7 @@ function createProjectActions(project) {
     if (repositoryUrl) {
 
         const repositoryLink = createPortfolioElement(
-            "a",
-            "btn btn-outline",
-            "View Source Code"
+            "a", "btn btn-outline", "View Source Code"
         );
 
         repositoryLink.href = repositoryUrl;
@@ -284,9 +273,7 @@ function createProjectActions(project) {
     if (demoUrl) {
 
         const demoLink = createPortfolioElement(
-            "a",
-            "btn btn-primary",
-            "Live Demo"
+            "a", "btn btn-primary", "Live Demo"
         );
 
         demoLink.href = demoUrl;
@@ -307,28 +294,21 @@ function createProjectActions(project) {
 function createProjectPlaceholder(project) {
 
     const placeholder = createPortfolioElement(
-        "div",
-        "project-placeholder"
+        "div", "project-placeholder"
     );
 
     const symbol = createPortfolioElement(
-        "span",
-        "project-placeholder-symbol",
-        "</>"
+        "span", "project-placeholder-symbol", "</>"
     );
 
     symbol.setAttribute("aria-hidden", "true");
 
     const title = createPortfolioElement(
-        "p",
-        "project-placeholder-title",
-        project.title
+        "p", "project-placeholder-title", project.title
     );
 
     const message = createPortfolioElement(
-        "p",
-        "project-placeholder-message",
-        "Screenshot pending"
+        "p", "project-placeholder-message", "Screenshot pending"
     );
 
     placeholder.append(symbol, title, message);
@@ -344,8 +324,7 @@ function createProjectPlaceholder(project) {
 function createProjectVisual(project) {
 
     const visual = createPortfolioElement(
-        "div",
-        "project-visual"
+        "div", "project-visual"
     );
 
     if (
@@ -354,8 +333,7 @@ function createProjectVisual(project) {
     ) {
 
         const image = createPortfolioElement(
-            "img",
-            "project-image"
+            "img", "project-image"
         );
 
         image.src = project.image;
@@ -393,8 +371,7 @@ function createProjectVisual(project) {
 function createProjectArticle(project, index) {
 
     const article = createPortfolioElement(
-        "article",
-        "project-showcase"
+        "article", "project-showcase"
     );
 
     article.id = `project-${project.id}`;
@@ -406,32 +383,21 @@ function createProjectArticle(project, index) {
     }
 
     const content = createPortfolioElement(
-        "div",
-        "project-content"
+        "div", "project-content"
     );
 
-    const metadata = createProjectMetadata(
-        project,
-        index
-    );
+    const metadata = createProjectMetadata(project, index);
 
     const title = createPortfolioElement(
-        "h3",
-        "project-title",
-        project.title
+        "h3", "project-title", project.title
     );
 
     title.id = `project-title-${project.id}`;
 
-    article.setAttribute(
-        "aria-labelledby",
-        title.id
-    );
+    article.setAttribute("aria-labelledby", title.id);
 
     const description = createPortfolioElement(
-        "p",
-        "project-description",
-        project.description
+        "p", "project-description", project.description
     );
 
     const technologies = createProjectTechnologies(
@@ -442,12 +408,8 @@ function createProjectArticle(project, index) {
         project.features
     );
 
-    const status = createProjectStatus(
-        project.status
-    );
-
+    const status = createProjectStatus(project.status);
     const actions = createProjectActions(project);
-
     const visual = createProjectVisual(project);
 
     content.append(
@@ -504,10 +466,7 @@ function renderFeaturedProjects(projects, container) {
 
     featuredProjects.forEach((project, index) => {
 
-        const article = createProjectArticle(
-            project,
-            index
-        );
+        const article = createProjectArticle(project, index);
 
         fragment.appendChild(article);
     });
@@ -524,15 +483,8 @@ function renderFeaturedProjects(projects, container) {
 
 async function loadFeaturedProjects() {
 
-    const container = document.getElementById(
-        "projects-list"
-    );
-
-    const statusMessage = document.getElementById(
-        "projects-status"
-    );
-
-    // Stop safely if the project section is not present.
+    const container = document.getElementById("projects-list");
+    const statusMessage = document.getElementById("projects-status");
 
     if (!container) {
         return;
@@ -577,10 +529,7 @@ async function loadFeaturedProjects() {
             );
         }
 
-        renderFeaturedProjects(
-            data.projects,
-            container
-        );
+        renderFeaturedProjects(data.projects, container);
 
         if (statusMessage) {
 
@@ -591,8 +540,7 @@ async function loadFeaturedProjects() {
     } catch (error) {
 
         console.error(
-            "Unable to load portfolio projects:",
-            error
+            "Unable to load portfolio projects:", error
         );
 
         container.replaceChildren();
@@ -604,9 +552,7 @@ async function loadFeaturedProjects() {
         );
 
         const link = createPortfolioElement(
-            "a",
-            "btn btn-outline",
-            "Visit GitHub"
+            "a", "btn btn-outline", "Visit GitHub"
         );
 
         link.href = "https://github.com/mhd-said-shehab";
@@ -623,10 +569,7 @@ async function loadFeaturedProjects() {
 
     } finally {
 
-        container.setAttribute(
-            "aria-busy",
-            "false"
-        );
+        container.setAttribute("aria-busy", "false");
     }
 }
 
@@ -638,8 +581,6 @@ async function loadFeaturedProjects() {
 
 /* ----------------------------------------------------------
    06.1. Custom SVG Icon Library
-
-   Fixed SVG definitions avoid external icon dependencies.
 ---------------------------------------------------------- */
 
 const portfolioSkillIcons = new Map([
@@ -751,8 +692,7 @@ function createSkillIcon(iconName) {
     const svgNamespace = "http://www.w3.org/2000/svg";
 
     const svg = document.createElementNS(
-        svgNamespace,
-        "svg"
+        svgNamespace, "svg"
     );
 
     svg.setAttribute("viewBox", "0 0 24 24");
@@ -771,8 +711,7 @@ function createSkillIcon(iconName) {
     paths.forEach(pathData => {
 
         const path = document.createElementNS(
-            svgNamespace,
-            "path"
+            svgNamespace, "path"
         );
 
         path.setAttribute("d", pathData);
@@ -814,16 +753,13 @@ function isValidSkillCategory(category) {
 function createSkillTags(skills) {
 
     const list = createPortfolioElement(
-        "ul",
-        "skill-tags"
+        "ul", "skill-tags"
     );
 
     skills.forEach(skill => {
 
         const item = createPortfolioElement(
-            "li",
-            "skill-tag",
-            skill
+            "li", "skill-tag", skill
         );
 
         list.appendChild(item);
@@ -840,13 +776,11 @@ function createSkillTags(skills) {
 function createSkillCard(category) {
 
     const card = createPortfolioElement(
-        "article",
-        "skill-card"
+        "article", "skill-card"
     );
 
     const icon = createPortfolioElement(
-        "div",
-        "skill-icon"
+        "div", "skill-icon"
     );
 
     icon.appendChild(
@@ -854,9 +788,7 @@ function createSkillCard(category) {
     );
 
     const title = createPortfolioElement(
-        "h3",
-        "skill-title",
-        category.title
+        "h3", "skill-title", category.title
     );
 
     card.append(icon, title);
@@ -867,9 +799,7 @@ function createSkillCard(category) {
     ) {
 
         const description = createPortfolioElement(
-            "p",
-            "skill-description",
-            category.description
+            "p", "skill-description", category.description
         );
 
         card.appendChild(description);
@@ -890,18 +820,15 @@ function createSkillCard(category) {
 function createLearningGroup(group) {
 
     const card = createPortfolioElement(
-        "article",
-        "learning-card"
+        "article", "learning-card"
     );
 
     const header = createPortfolioElement(
-        "div",
-        "learning-card-header"
+        "div", "learning-card-header"
     );
 
     const icon = createPortfolioElement(
-        "div",
-        "learning-icon"
+        "div", "learning-icon"
     );
 
     icon.appendChild(
@@ -909,16 +836,12 @@ function createLearningGroup(group) {
     );
 
     const title = createPortfolioElement(
-        "h4",
-        "learning-card-title",
-        group.title
+        "h4", "learning-card-title", group.title
     );
 
     header.append(icon, title);
 
-    const skills = createSkillTags(
-        group.skills
-    );
+    const skills = createSkillTags(group.skills);
 
     card.append(header, skills);
 
@@ -948,23 +871,19 @@ function createCurrentlyLearning(learningData) {
     }
 
     const section = createPortfolioElement(
-        "section",
-        "learning-section"
+        "section", "learning-section"
     );
 
     section.setAttribute(
-        "aria-labelledby",
-        "learning-title"
+        "aria-labelledby", "learning-title"
     );
 
     const header = createPortfolioElement(
-        "div",
-        "learning-header"
+        "div", "learning-header"
     );
 
     const icon = createPortfolioElement(
-        "div",
-        "learning-header-icon"
+        "div", "learning-header-icon"
     );
 
     icon.appendChild(
@@ -972,13 +891,11 @@ function createCurrentlyLearning(learningData) {
     );
 
     const heading = createPortfolioElement(
-        "div",
-        "learning-heading"
+        "div", "learning-heading"
     );
 
     const title = createPortfolioElement(
-        "h3",
-        "learning-title"
+        "h3", "learning-title"
     );
 
     title.id = "learning-title";
@@ -989,9 +906,7 @@ function createCurrentlyLearning(learningData) {
             : "Currently Learning";
 
     const accent = createPortfolioElement(
-        "span",
-        "learning-title-accent",
-        "."
+        "span", "learning-title-accent", "."
     );
 
     title.appendChild(accent);
@@ -1015,8 +930,7 @@ function createCurrentlyLearning(learningData) {
     header.append(icon, heading);
 
     const grid = createPortfolioElement(
-        "div",
-        "learning-grid"
+        "div", "learning-grid"
     );
 
     validGroups.forEach(group => {
@@ -1047,8 +961,7 @@ function renderTechnicalSkills(data, container) {
     if (categories.length > 0) {
 
         const grid = createPortfolioElement(
-            "div",
-            "skills-grid"
+            "div", "skills-grid"
         );
 
         categories.forEach(category => {
@@ -1094,15 +1007,8 @@ function renderTechnicalSkills(data, container) {
 
 async function loadTechnicalSkills() {
 
-    const container = document.getElementById(
-        "skills-content"
-    );
-
-    const statusMessage = document.getElementById(
-        "skills-status"
-    );
-
-    // Stop safely if the skills section does not exist.
+    const container = document.getElementById("skills-content");
+    const statusMessage = document.getElementById("skills-status");
 
     if (!container) {
         return;
@@ -1113,14 +1019,10 @@ async function loadTechnicalSkills() {
     if (statusMessage) {
 
         statusMessage.hidden = false;
-
-        statusMessage.textContent =
-            "Loading technical skills...";
+        statusMessage.textContent = "Loading technical skills...";
     }
 
     try {
-
-        // JSON files must be served through HTTP or HTTPS.
 
         if (window.location.protocol === "file:") {
 
@@ -1152,10 +1054,7 @@ async function loadTechnicalSkills() {
             );
         }
 
-        renderTechnicalSkills(
-            data,
-            container
-        );
+        renderTechnicalSkills(data, container);
 
         if (statusMessage) {
 
@@ -1166,8 +1065,7 @@ async function loadTechnicalSkills() {
     } catch (error) {
 
         console.error(
-            "Unable to load technical skills:",
-            error
+            "Unable to load technical skills:", error
         );
 
         container.replaceChildren();
@@ -1188,10 +1086,7 @@ async function loadTechnicalSkills() {
 
     } finally {
 
-        container.setAttribute(
-            "aria-busy",
-            "false"
-        );
+        container.setAttribute("aria-busy", "false");
     }
 }
 
@@ -1255,8 +1150,7 @@ function createJourneyStatus(entry) {
     );
 
     const indicator = createPortfolioElement(
-        "span",
-        "journey-status-dot"
+        "span", "journey-status-dot"
     );
 
     indicator.setAttribute("aria-hidden", "true");
@@ -1293,28 +1187,22 @@ function createJourneyDetails(title, items) {
     }
 
     const wrapper = createPortfolioElement(
-        "div",
-        "journey-details"
+        "div", "journey-details"
     );
 
     const heading = createPortfolioElement(
-        "h5",
-        "journey-details-heading",
-        title
+        "h5", "journey-details-heading", title
     );
 
     const list = createPortfolioElement(
-        "ul",
-        "journey-details-list"
+        "ul", "journey-details-list"
     );
 
     validItems.forEach(item => {
 
         list.appendChild(
             createPortfolioElement(
-                "li",
-                "journey-details-item",
-                item
+                "li", "journey-details-item", item
             )
         );
     });
@@ -1347,18 +1235,15 @@ function createAcademicAchievements(achievements) {
     }
 
     const wrapper = createPortfolioElement(
-        "div",
-        "academic-achievements"
+        "div", "academic-achievements"
     );
 
     const header = createPortfolioElement(
-        "div",
-        "academic-achievements-header"
+        "div", "academic-achievements-header"
     );
 
     const icon = createPortfolioElement(
-        "div",
-        "academic-achievements-icon"
+        "div", "academic-achievements-icon"
     );
 
     icon.appendChild(
@@ -1390,27 +1275,21 @@ function createAcademicAchievements(achievements) {
     );
 
     const list = createPortfolioElement(
-        "ul",
-        "academic-achievements-list"
+        "ul", "academic-achievements-list"
     );
 
     validAchievements.forEach(achievement => {
 
         const item = createPortfolioElement(
-            "li",
-            "academic-achievement"
+            "li", "academic-achievement"
         );
 
         const course = createPortfolioElement(
-            "span",
-            "academic-course",
-            achievement.title
+            "span", "academic-course", achievement.title
         );
 
         const grade = createPortfolioElement(
-            "span",
-            "academic-grade",
-            achievement.grade
+            "span", "academic-grade", achievement.grade
         );
 
         item.append(course, grade);
@@ -1444,14 +1323,11 @@ function createJourneyTags(title, skills) {
     }
 
     const wrapper = createPortfolioElement(
-        "div",
-        "journey-tags"
+        "div", "journey-tags"
     );
 
     const heading = createPortfolioElement(
-        "h5",
-        "journey-details-heading",
-        title
+        "h5", "journey-details-heading", title
     );
 
     wrapper.append(
@@ -1477,8 +1353,7 @@ function createJourneyCard(entry, type) {
     );
 
     const marker = createPortfolioElement(
-        "div",
-        "journey-marker"
+        "div", "journey-marker"
     );
 
     marker.setAttribute("aria-hidden", "true");
@@ -1498,14 +1373,11 @@ function createJourneyCard(entry, type) {
     card.id = `journey-${entry.id}`;
 
     const metadata = createPortfolioElement(
-        "div",
-        "journey-metadata"
+        "div", "journey-metadata"
     );
 
     const period = createPortfolioElement(
-        "span",
-        "journey-period",
-        entry.period
+        "span", "journey-period", entry.period
     );
 
     metadata.append(
@@ -1516,31 +1388,20 @@ function createJourneyCard(entry, type) {
     const title = createPortfolioElement(
         "h4",
         "journey-card-title",
-        isEducation
-            ? entry.institution
-            : entry.role
+        isEducation ? entry.institution : entry.role
     );
 
     title.id = `journey-title-${entry.id}`;
 
-    card.setAttribute(
-        "aria-labelledby",
-        title.id
-    );
+    card.setAttribute("aria-labelledby", title.id);
 
     const subtitle = createPortfolioElement(
         "p",
         "journey-card-subtitle",
-        isEducation
-            ? entry.qualification
-            : entry.organization
+        isEducation ? entry.qualification : entry.organization
     );
 
-    card.append(
-        metadata,
-        title,
-        subtitle
-    );
+    card.append(metadata, title, subtitle);
 
     // Display the location when available.
 
@@ -1550,16 +1411,13 @@ function createJourneyCard(entry, type) {
     ) {
 
         const location = createPortfolioElement(
-            "p",
-            "journey-location",
-            entry.location
+            "p", "journey-location", entry.location
         );
 
         card.appendChild(location);
     }
 
-    // Experience type:
-    // employment, technical experience or volunteering.
+    // Employment, technical experience or volunteering.
 
     if (
         !isEducation &&
@@ -1568,18 +1426,14 @@ function createJourneyCard(entry, type) {
     ) {
 
         const experienceType = createPortfolioElement(
-            "span",
-            "journey-experience-type",
-            entry.type
+            "span", "journey-experience-type", entry.type
         );
 
         card.appendChild(experienceType);
     }
 
     const description = createPortfolioElement(
-        "p",
-        "journey-description",
-        entry.description
+        "p", "journey-description", entry.description
     );
 
     card.appendChild(description);
@@ -1593,8 +1447,7 @@ function createJourneyCard(entry, type) {
         );
 
         const highlights = createJourneyTags(
-            "Areas of Study",
-            entry.highlights
+            "Areas of Study", entry.highlights
         );
 
         if (achievements) {
@@ -1610,13 +1463,11 @@ function createJourneyCard(entry, type) {
         // Experience-specific information.
 
         const responsibilities = createJourneyDetails(
-            "Key Responsibilities",
-            entry.responsibilities
+            "Key Responsibilities", entry.responsibilities
         );
 
         const skills = createJourneyTags(
-            "Skills Developed",
-            entry.skills
+            "Skills Developed", entry.skills
         );
 
         if (responsibilities) {
@@ -1648,13 +1499,11 @@ function createJourneyColumn(entries, type) {
     );
 
     const header = createPortfolioElement(
-        "div",
-        "journey-column-header"
+        "div", "journey-column-header"
     );
 
     const icon = createPortfolioElement(
-        "div",
-        "journey-column-icon"
+        "div", "journey-column-icon"
     );
 
     icon.appendChild(
@@ -1666,23 +1515,17 @@ function createJourneyColumn(entries, type) {
     const title = createPortfolioElement(
         "h3",
         "journey-column-title",
-        isEducation
-            ? "Education"
-            : "Professional Experience"
+        isEducation ? "Education" : "Professional Experience"
     );
 
     title.id = `journey-column-title-${type}`;
 
-    column.setAttribute(
-        "aria-labelledby",
-        title.id
-    );
+    column.setAttribute("aria-labelledby", title.id);
 
     header.append(icon, title);
 
     const timeline = createPortfolioElement(
-        "ol",
-        "journey-timeline"
+        "ol", "journey-timeline"
     );
 
     const validEntries = entries.filter(entry =>
@@ -1724,24 +1567,18 @@ function createJourneyColumn(entries, type) {
 function renderJourney(data, container) {
 
     const grid = createPortfolioElement(
-        "div",
-        "journey-grid"
+        "div", "journey-grid"
     );
 
     const educationColumn = createJourneyColumn(
-        data.education,
-        "education"
+        data.education, "education"
     );
 
     const experienceColumn = createJourneyColumn(
-        data.experience,
-        "experience"
+        data.experience, "experience"
     );
 
-    grid.append(
-        educationColumn,
-        experienceColumn
-    );
+    grid.append(educationColumn, experienceColumn);
 
     container.replaceChildren(grid);
 }
@@ -1753,15 +1590,8 @@ function renderJourney(data, container) {
 
 async function loadJourney() {
 
-    const container = document.getElementById(
-        "journey-content"
-    );
-
-    const statusMessage = document.getElementById(
-        "journey-status"
-    );
-
-    // Stop safely if the HTML section does not exist.
+    const container = document.getElementById("journey-content");
+    const statusMessage = document.getElementById("journey-status");
 
     if (!container) {
         return;
@@ -1772,14 +1602,11 @@ async function loadJourney() {
     if (statusMessage) {
 
         statusMessage.hidden = false;
-
         statusMessage.textContent =
             "Loading education and experience...";
     }
 
     try {
-
-        // JSON files must be served through HTTP or HTTPS.
 
         if (window.location.protocol === "file:") {
 
@@ -1812,16 +1639,12 @@ async function loadJourney() {
             );
         }
 
-        renderJourney(
-            data,
-            container
-        );
+        renderJourney(data, container);
 
     } catch (error) {
 
         console.error(
-            "Unable to load education and experience:",
-            error
+            "Unable to load education and experience:", error
         );
 
         const message = createPortfolioElement(
@@ -1840,16 +1663,454 @@ async function loadJourney() {
             statusMessage.hidden = true;
         }
 
-        container.setAttribute(
-            "aria-busy",
-            "false"
-        );
+        container.setAttribute("aria-busy", "false");
     }
 }
 
 
 /* ==========================================================
-   12. INITIALIZATION
+   12. CERTIFICATE COMPONENTS
+========================================================== */
+
+
+/* ----------------------------------------------------------
+   12.1. Certificate Data Validation
+---------------------------------------------------------- */
+
+function isValidCertificate(certificate) {
+
+    return (
+        certificate !== null &&
+        typeof certificate === "object" &&
+        typeof certificate.id === "string" &&
+        certificate.id.trim() !== "" &&
+        typeof certificate.title === "string" &&
+        certificate.title.trim() !== "" &&
+        typeof certificate.issuer === "string" &&
+        typeof certificate.completionDate === "string" &&
+        Array.isArray(certificate.skills)
+    );
+}
+
+
+/* ----------------------------------------------------------
+   12.2. Certificate Date Formatting
+---------------------------------------------------------- */
+
+function formatCertificateDate(value) {
+
+    const date = new Date(`${value}T00:00:00Z`);
+
+    if (Number.isNaN(date.getTime())) {
+        return "Completion date unavailable";
+    }
+
+    return new Intl.DateTimeFormat("en-CA", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        timeZone: "UTC"
+    }).format(date);
+}
+
+
+/* ----------------------------------------------------------
+   12.3. Certificate Header
+---------------------------------------------------------- */
+
+function createCertificateHeader(certificate) {
+
+    const header = createPortfolioElement(
+        "div", "certificate-card-header"
+    );
+
+    const icon = createPortfolioElement(
+        "div", "certificate-icon"
+    );
+
+    icon.appendChild(
+        createSkillIcon(certificate.icon || "award")
+    );
+
+    const category = createPortfolioElement(
+        "span",
+        "certificate-category",
+        certificate.categoryLabel ||
+        "Professional Development"
+    );
+
+    header.append(icon, category);
+
+    return header;
+}
+
+
+/* ----------------------------------------------------------
+   12.4. Certificate Completion Date
+---------------------------------------------------------- */
+
+function createCertificateDate(certificate) {
+
+    const wrapper = createPortfolioElement(
+        "div", "certificate-date"
+    );
+
+    const label = createPortfolioElement(
+        "span", "certificate-date-label", "Completed"
+    );
+
+    const date = createPortfolioElement(
+        "time",
+        "certificate-date-value",
+        formatCertificateDate(certificate.completionDate)
+    );
+
+    date.dateTime = certificate.completionDate;
+
+    wrapper.append(label, date);
+
+    return wrapper;
+}
+
+
+/* ----------------------------------------------------------
+   12.5. Certificate Skills
+---------------------------------------------------------- */
+
+function createCertificateSkills(certificate) {
+
+    const validSkills = certificate.skills.filter(
+        skill =>
+            typeof skill === "string" &&
+            skill.trim() !== ""
+    );
+
+    if (validSkills.length === 0) {
+        return null;
+    }
+
+    const wrapper = createPortfolioElement(
+        "div", "certificate-skills"
+    );
+
+    const heading = createPortfolioElement(
+        "h4", "certificate-skills-heading", "Related Skills"
+    );
+
+    wrapper.append(
+        heading,
+        createSkillTags(validSkills)
+    );
+
+    return wrapper;
+}
+
+
+/* ----------------------------------------------------------
+   12.6. Certificate Credential Links
+---------------------------------------------------------- */
+
+function createCertificateActions(certificate) {
+
+    const actions = createPortfolioElement(
+        "div", "certificate-actions"
+    );
+
+    const credentialUrl = getSafeExternalUrl(
+        certificate.credentialUrl
+    );
+
+    // Display a credential link only when available.
+
+    if (credentialUrl) {
+
+        const link = createPortfolioElement(
+            "a",
+            "btn btn-outline certificate-link",
+            "View Certificate"
+        );
+
+        link.href = credentialUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        link.setAttribute(
+            "aria-label",
+            `View certificate: ${certificate.title}`
+        );
+
+        actions.appendChild(link);
+
+    } else {
+
+        // Do not create broken or misleading links.
+
+        const message = createPortfolioElement(
+            "span",
+            "certificate-link-pending",
+            "Credential link pending"
+        );
+
+        actions.appendChild(message);
+    }
+
+    return actions;
+}
+
+
+/* ----------------------------------------------------------
+   12.7. Complete Certificate Card
+---------------------------------------------------------- */
+
+function createCertificateCard(certificate) {
+
+    const category =
+        certificate.category === "technical"
+            ? "technical"
+            : "professional";
+
+    const card = createPortfolioElement(
+        "article",
+        `certificate-card certificate-card-${category}`
+    );
+
+    card.id = `certificate-${certificate.id}`;
+
+    const header = createCertificateHeader(certificate);
+
+    const issuer = createPortfolioElement(
+        "p", "certificate-issuer", certificate.issuer
+    );
+
+    const title = createPortfolioElement(
+        "h3", "certificate-title", certificate.title
+    );
+
+    title.id = `certificate-title-${certificate.id}`;
+
+    card.setAttribute("aria-labelledby", title.id);
+
+    const completionDate = createCertificateDate(
+        certificate
+    );
+
+    card.append(
+        header,
+        issuer,
+        title,
+        completionDate
+    );
+
+    // Certificate description.
+
+    if (
+        typeof certificate.description === "string" &&
+        certificate.description.trim()
+    ) {
+
+        const description = createPortfolioElement(
+            "p",
+            "certificate-description",
+            certificate.description
+        );
+
+        card.appendChild(description);
+    }
+
+    // Related skills.
+
+    const skills = createCertificateSkills(certificate);
+
+    if (skills) {
+        card.appendChild(skills);
+    }
+
+    // Credential actions.
+
+    card.appendChild(
+        createCertificateActions(certificate)
+    );
+
+    return card;
+}
+
+
+/* ==========================================================
+   13. CERTIFICATE RENDERING
+========================================================== */
+
+function renderCertificates(data, container) {
+
+    const certificates = data.certificates.filter(
+        certificate =>
+            isValidCertificate(certificate) &&
+            certificate.featured === true
+    );
+
+    if (certificates.length === 0) {
+
+        const message = createPortfolioElement(
+            "p",
+            "certificates-empty",
+            "Certificates will be added here."
+        );
+
+        container.replaceChildren(message);
+
+        return;
+    }
+
+    // Create the responsive certificate grid.
+
+    const grid = createPortfolioElement(
+        "div", "certificates-grid"
+    );
+
+    certificates.forEach(certificate => {
+
+        grid.appendChild(
+            createCertificateCard(certificate)
+        );
+    });
+
+    container.replaceChildren(grid);
+
+    // Add a link to the complete certificate collection.
+
+    const repositoryUrl = getSafeExternalUrl(
+        data.repositoryUrl
+    );
+
+    if (repositoryUrl) {
+
+        const footer = createPortfolioElement(
+            "div", "certificates-footer"
+        );
+
+        const description = createPortfolioElement(
+            "p",
+            "certificates-footer-description",
+            "My certificate collection continues to grow as I develop new technical and professional skills."
+        );
+
+        const link = createPortfolioElement(
+            "a", "btn btn-outline", "Explore All Certificates"
+        );
+
+        link.href = repositoryUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        footer.append(description, link);
+
+        container.appendChild(footer);
+    }
+}
+
+
+/* ==========================================================
+   14. ASYNCHRONOUS CERTIFICATE DATA LOADING
+========================================================== */
+
+async function loadCertificates() {
+
+    const container = document.getElementById(
+        "certificates-content"
+    );
+
+    const statusMessage = document.getElementById(
+        "certificates-status"
+    );
+
+    // Stop safely if the HTML section does not exist.
+
+    if (!container) {
+        return;
+    }
+
+    container.setAttribute("aria-busy", "true");
+
+    if (statusMessage) {
+
+        statusMessage.hidden = false;
+        statusMessage.textContent = "Loading certificates...";
+    }
+
+    try {
+
+        if (window.location.protocol === "file:") {
+
+            throw new Error(
+                "Use a local HTTP server to load certificate data."
+            );
+        }
+
+        const response = await fetch(
+            portfolioDataConfig.certificatesPath
+        );
+
+        if (!response.ok) {
+
+            throw new Error(
+                `Certificate request failed: ${response.status}`
+            );
+        }
+
+        const data = await response.json();
+
+        if (
+            !data ||
+            !Array.isArray(data.certificates)
+        ) {
+
+            throw new Error(
+                "Invalid certificate data structure."
+            );
+        }
+
+        renderCertificates(data, container);
+
+    } catch (error) {
+
+        console.error(
+            "Unable to load certificates:", error
+        );
+
+        const message = createPortfolioElement(
+            "p",
+            "certificates-error",
+            "Certificates are temporarily unavailable. Please visit my GitHub certificate collection."
+        );
+
+        const link = createPortfolioElement(
+            "a",
+            "btn btn-outline",
+            "View Certificate Collection"
+        );
+
+        link.href =
+            "https://github.com/mhd-said-shehab/certificates";
+
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        container.replaceChildren(message, link);
+
+    } finally {
+
+        if (statusMessage) {
+
+            statusMessage.textContent = "";
+            statusMessage.hidden = true;
+        }
+
+        container.setAttribute("aria-busy", "false");
+    }
+}
+
+
+/* ==========================================================
+   15. INITIALIZATION
 ========================================================== */
 
 function initializePortfolioData() {
@@ -1867,6 +2128,11 @@ function initializePortfolioData() {
     // Load education and professional experience.
 
     loadJourney();
+
+
+    // Load certificates and professional development.
+
+    loadCertificates();
 }
 
 

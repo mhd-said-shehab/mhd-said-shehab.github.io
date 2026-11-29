@@ -1039,5 +1039,75 @@
 
 
 /* ==========================================================
-   END OF EDUCATION & EXPERIENCE SCROLL ANIMATIONS
+   CERTIFICATES & PROFESSIONAL DEVELOPMENT SCROLL ANIMATIONS
+========================================================== */
+
+
+/* ----------------------------------------------------------
+   01. Certificate Card Reveal
+---------------------------------------------------------- */
+
+.certificate-card.scroll-reveal {
+    --reveal-duration: 650ms;
+    --reveal-x: 0px;
+    --reveal-y: 24px;
+}
+
+
+/* ----------------------------------------------------------
+   02. Certificate Collection Footer
+---------------------------------------------------------- */
+
+.certificates-footer.scroll-reveal {
+    --reveal-duration: 700ms;
+    --reveal-x: 0px;
+    --reveal-y: 20px;
+}
+
+
+/* ----------------------------------------------------------
+   03. Responsive Animation Behavior
+---------------------------------------------------------- */
+
+@media (max-width: 768px) {
+
+    .certificate-card.scroll-reveal {
+        --reveal-duration: 500ms;
+        --reveal-y: 16px;
+    }
+
+    .certificates-footer.scroll-reveal {
+        --reveal-duration: 550ms;
+        --reveal-y: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .certificate-card.scroll-reveal {
+        --reveal-y: 12px;
+    }
+}
+
+
+/* ----------------------------------------------------------
+   04. Reduced-Motion Accessibility
+---------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .certificate-card.scroll-reveal,
+    .certificate-card.scroll-reveal:not(.is-revealed),
+    .certificates-footer.scroll-reveal,
+    .certificates-footer.scroll-reveal:not(.is-revealed) {
+        opacity: 1;
+        transform: none;
+        animation: none;
+        transition: none;
+    }
+}
+
+
+/* ==========================================================
+   END OF CERTIFICATE SCROLL ANIMATIONS
 ========================================================== */

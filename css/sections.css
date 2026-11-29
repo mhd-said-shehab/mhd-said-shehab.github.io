@@ -14,6 +14,7 @@
    08. Featured Projects
    09. Technical Skills
    10. Education & Experience
+   11. Certificates & Professional Development
 ========================================================== */
 
 
@@ -2734,7 +2735,684 @@
     }
 }
 
+/* ==========================================================
+   11. CERTIFICATES & PROFESSIONAL DEVELOPMENT
+   Technical learning and continuous improvement
+========================================================== */
+
+
+/* ----------------------------------------------------------
+   11.1. Section Layout
+---------------------------------------------------------- */
+
+.certificates-section {
+    position: relative;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(56, 189, 248, 0.04),
+            transparent 55%
+        ),
+        var(--color-background);
+
+    border-top: 1px solid var(--color-border);
+}
+
+.certificates-heading .section-line {
+    width: 2px;
+    height: 48px;
+
+    margin-top: 28px;
+    margin-bottom: 0;
+    margin-inline: auto;
+
+    background: linear-gradient(
+        to bottom,
+        var(--color-accent),
+        transparent
+    );
+}
+
+.certificates-content {
+    min-width: 0;
+}
+
+
+/* ----------------------------------------------------------
+   11.2. Responsive Certificate Grid
+---------------------------------------------------------- */
+
+.certificates-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 24px;
+}
+
+
+/* ----------------------------------------------------------
+   11.3. Certificate Cards
+---------------------------------------------------------- */
+
+.certificate-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    padding: 28px;
+
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+
+    transition:
+        transform var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+
+/* Decorative top-edge accent */
+
+.certificate-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 20%;
+    right: 20%;
+
+    height: 1px;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        rgba(56, 189, 248, 0.45),
+        transparent
+    );
+
+    pointer-events: none;
+
+    transition: opacity var(--transition);
+}
+
+
+/* ----------------------------------------------------------
+   11.4. Certificate Card Header
+---------------------------------------------------------- */
+
+.certificate-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+
+/* Certificate icon container */
+
+.certificate-icon {
+    display: grid;
+    place-items: center;
+
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+
+    color: var(--color-accent);
+    background-color: rgba(56, 189, 248, 0.07);
+
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: var(--radius-medium);
+
+    transition:
+        background-color var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+.certificate-icon svg {
+    display: block;
+
+    width: 28px;
+    height: 28px;
+}
+
+
+/* ----------------------------------------------------------
+   11.5. Certificate Categories
+---------------------------------------------------------- */
+
+.certificate-category {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 5px 9px;
+
+    color: var(--color-text-secondary);
+    background-color: var(--color-background);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+
+    font-size: 0.68rem;
+    font-weight: 600;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* Technical development category */
+
+.certificate-card-technical .certificate-category {
+    color: var(--color-accent);
+
+    background-color: rgba(56, 189, 248, 0.06);
+
+    border-color: rgba(56, 189, 248, 0.2);
+}
+
+
+/* Professional development category */
+
+.certificate-card-professional .certificate-category {
+    color: var(--color-muted);
+
+    background-color: rgba(148, 163, 184, 0.06);
+
+    border-color: rgba(148, 163, 184, 0.2);
+}
+
+
+/* ----------------------------------------------------------
+   11.6. Issuer and Certificate Title
+---------------------------------------------------------- */
+
+.certificate-issuer {
+    margin-bottom: 8px;
+
+    color: var(--color-accent);
+
+    font-family: var(--font-code);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.certificate-title {
+    margin: 0 0 14px;
+
+    color: var(--color-text);
+
+    font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+    font-weight: 700;
+    line-height: 1.45;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ----------------------------------------------------------
+   11.7. Completion Date
+---------------------------------------------------------- */
+
+.certificate-date {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 6px;
+    margin-bottom: 18px;
+
+    font-size: 0.78rem;
+    line-height: 1.6;
+}
+
+.certificate-date-label {
+    color: var(--color-muted);
+}
+
+.certificate-date-label::after {
+    content: ":";
+}
+
+.certificate-date-value {
+    color: var(--color-text-secondary);
+
+    font-weight: 500;
+}
+
+
+/* ----------------------------------------------------------
+   11.8. Certificate Description
+---------------------------------------------------------- */
+
+.certificate-description {
+    margin-bottom: 24px;
+
+    color: var(--color-text-secondary);
+
+    font-size: 0.86rem;
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ----------------------------------------------------------
+   11.9. Related Skills
+---------------------------------------------------------- */
+
+.certificate-skills {
+    margin-top: auto;
+    padding-bottom: 22px;
+}
+
+.certificate-skills-heading {
+    margin: 0 0 12px;
+
+    color: var(--color-text);
+
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+
+/* Reuse our existing technical skill tags */
+
+.certificate-skills .skill-tags {
+    gap: 7px;
+}
+
+.certificate-skills .skill-tag {
+    max-width: 100%;
+
+    font-size: 0.71rem;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+
+/* ----------------------------------------------------------
+   11.10. Credential Actions
+---------------------------------------------------------- */
+
+.certificate-actions {
+    display: flex;
+    align-items: center;
+
+    min-height: 66px;
+
+    margin-top: auto;
+    padding-top: 18px;
+
+    border-top: 1px solid var(--color-border);
+}
+
+.certificate-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 44px;
+
+    gap: 10px;
+    padding: 10px 16px;
+
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+
+/* External-link indicator */
+
+.certificate-link::after {
+    content: "";
+
+    display: block;
+
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+}
+
+
+/* Missing credential URL:
+   Display text instead of a broken button. */
+
+.certificate-link-pending {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--color-muted);
+
+    font-size: 0.76rem;
+    line-height: 1.6;
+}
+
+.certificate-link-pending::before {
+    content: "";
+
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+
+    background-color: var(--color-muted);
+
+    border-radius: 50%;
+}
+
+
+/* ----------------------------------------------------------
+   11.11. Certificate Collection Footer
+---------------------------------------------------------- */
+
+.certificates-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 24px;
+
+    margin-top: 56px;
+
+    text-align: center;
+}
+
+.certificates-footer-description {
+    max-width: 580px;
+
+    color: var(--color-muted);
+
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+.certificates-footer .btn {
+    min-height: 44px;
+
+    padding: 12px 26px;
+}
+
+
+/* ----------------------------------------------------------
+   11.12. Interactive Hover Effects
+---------------------------------------------------------- */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .certificate-card:hover {
+        transform: translateY(-5px);
+
+        border-color: rgba(56, 189, 248, 0.45);
+
+        box-shadow:
+            0 16px 35px rgba(0, 0, 0, 0.2),
+            0 0 24px rgba(56, 189, 248, 0.06);
+    }
+
+    .certificate-card:hover::before {
+        background: linear-gradient(
+            to right,
+            transparent,
+            var(--color-accent),
+            transparent
+        );
+    }
+
+    .certificate-card:hover .certificate-icon {
+        background-color: rgba(56, 189, 248, 0.12);
+
+        border-color: rgba(56, 189, 248, 0.45);
+
+        box-shadow:
+            0 0 20px rgba(56, 189, 248, 0.12);
+    }
+}
+
+
+/* Keyboard navigation */
+
+.certificate-card:focus-within {
+    border-color: var(--color-accent);
+}
+
+
+/* ----------------------------------------------------------
+   11.13. Loading, Empty and Error States
+---------------------------------------------------------- */
+
+.certificates-loading,
+.certificates-empty,
+.certificates-error {
+    width: 100%;
+    max-width: 620px;
+
+    margin: 20px auto;
+    padding: 24px;
+
+    color: var(--color-muted);
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+
+    font-size: 0.95rem;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.certificates-error {
+    border-color: rgba(251, 191, 36, 0.2);
+}
+
+
+/* Center the fallback repository button */
+
+.certificates-content > .btn {
+    display: table;
+
+    margin: 24px auto 0;
+}
+
+.certificates-section noscript {
+    text-align: center;
+}
+
+
+/* ----------------------------------------------------------
+   11.14. Responsive Layout
+---------------------------------------------------------- */
+
+
+/* Smaller desktop screens */
+
+@media (max-width: 1200px) {
+
+    .certificates-grid {
+        gap: 20px;
+    }
+
+    .certificate-card {
+        padding: 24px;
+    }
+
+    .certificate-card-header {
+        gap: 10px;
+    }
+
+    .certificate-category {
+        font-size: 0.65rem;
+    }
+}
+
+
+/* Tablets and smaller laptops */
+
+@media (max-width: 1024px) {
+
+    .certificates-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 24px;
+    }
+
+    .certificate-card {
+        padding: 26px;
+    }
+}
+
+
+/* Mobile devices */
+
+@media (max-width: 768px) {
+
+    .certificates-grid {
+        gap: 18px;
+    }
+
+    .certificate-card {
+        padding: 22px;
+    }
+
+    .certificate-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .certificate-icon svg {
+        width: 25px;
+        height: 25px;
+    }
+
+    .certificates-footer {
+        margin-top: 42px;
+    }
+}
+
+
+/* Mobile single-column layout */
+
+@media (max-width: 600px) {
+
+    .certificates-grid {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 20px;
+    }
+
+    .certificate-card {
+        padding: 24px;
+    }
+
+    .certificate-card-header {
+        margin-bottom: 18px;
+    }
+
+    .certificate-title {
+        font-size: 1.2rem;
+    }
+
+    .certificate-description {
+        font-size: 0.87rem;
+    }
+
+    .certificate-category {
+        font-size: 0.68rem;
+    }
+}
+
+
+/* Small mobile devices */
+
+@media (max-width: 480px) {
+
+    .certificate-card {
+        padding: 20px;
+    }
+
+    .certificate-icon {
+        width: 44px;
+        height: 44px;
+    }
+
+    .certificate-icon svg {
+        width: 23px;
+        height: 23px;
+    }
+
+    .certificate-title {
+        font-size: 1.1rem;
+    }
+
+    .certificate-date {
+        font-size: 0.75rem;
+    }
+
+    .certificate-skills .skill-tag {
+        font-size: 0.7rem;
+    }
+
+    .certificates-footer {
+        gap: 18px;
+        margin-top: 36px;
+    }
+
+    .certificates-footer-description {
+        font-size: 0.87rem;
+    }
+
+    .certificates-footer .btn {
+        width: 100%;
+        max-width: 320px;
+    }
+}
+
+
+/* ----------------------------------------------------------
+   11.15. Reduced-Motion Accessibility
+---------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .certificate-card,
+    .certificate-card::before,
+    .certificate-icon {
+        transition: none;
+    }
+
+    .certificate-card:hover {
+        transform: none;
+    }
+}
+
 
 /* ==========================================================
-   END OF EDUCATION & EXPERIENCE STYLING
+   END OF CERTIFICATES & PROFESSIONAL DEVELOPMENT STYLING
 ========================================================== */
