@@ -1,0 +1,129 @@
+{
+  "categories": [
+    {
+      "id": "programming-languages",
+      "title": "Programming Languages",
+      "icon": "code",
+      "description": "Programming fundamentals, problem-solving and application development.",
+      "skills": ["C", "Java", "JavaScript"]
+    },
+    {
+      "id": "web-development",
+      "title": "Web Development",
+      "icon": "globe",
+      "description": "Building responsive, interactive and accessible websites.",
+      "skills": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Responsive Design",
+        "DOM Manipulation",
+        "JSON"
+      ]
+    },
+    {
+      "id": "databases",
+      "title": "Databases",
+      "icon": "database",
+      "description": "Relational database design, data management and querying.",
+      "skills": [
+        "SQL",
+        "SQL Server",
+        "Relational Databases",
+        "Database Design",
+        "CRUD Operations",
+        "SQL Joins"
+      ]
+    },
+    {
+      "id": "networking-systems",
+      "title": "Networking & Systems",
+      "icon": "network",
+      "description": "Networking fundamentals, operating systems and technical troubleshooting.",
+      "skills": [
+        "Cisco Networking",
+        "TCP/IP Fundamentals",
+        "Linux",
+        "Windows",
+        "Shell Scripting",
+        "Network Troubleshooting"
+      ]
+    },
+    {
+      "id": "development-tools",
+      "title": "Development Tools",
+      "icon": "terminal",
+      "description": "Tools used for programming, version control and software development workflows.",
+      "skills": [
+        "Git",
+        "GitHub",
+        "Visual Studio Code",
+        "PowerShell",
+        "Linux Terminal"
+      ]
+    },
+    {
+      "id": "software-engineering",
+      "title": "Software Engineering",
+      "icon": "workflow",
+      "description": "Structured approaches to software design, development and project planning.",
+      "skills": [
+        "Object-Oriented Programming",
+        "Systems Analysis & Design",
+        "Requirements Analysis",
+        "Project Management",
+        "Technical Documentation",
+        "Debugging"
+      ]
+    }
+  ],
+  "currentlyLearning": {
+    "title": "Currently Learning",
+    "description": "Expanding my technical knowledge through coursework, independent learning and hands-on programming projects.",
+    "groups": [
+      {
+        "id": "android-development",
+        "title": "Android Development",
+        "icon": "smartphone",
+        "skills": [
+          "Kotlin",
+          "Android Studio",
+          "Jetpack Compose",
+          "Room",
+          "Retrofit",
+          "ViewModel"
+        ]
+      },
+      {
+        "id": "cpp-development",
+        "title": "C++ Development",
+        "icon": "code",
+        "skills": ["C++", "Standard Template Library", "Object-Oriented C++"]
+      },
+      {
+        "id": "dotnet-development",
+        "title": "C# & .NET Development",
+        "icon": "monitor",
+        "skills": ["C#", ".NET", "Visual Studio"]
+      },
+      {
+        "id": "java-backend-development",
+        "title": "Java Backend Development",
+        "icon": "code",
+        "skills": ["Spring Boot", "REST API Development", "Backend Development"]
+      },
+      {
+        "id": "development-practices",
+        "title": "Development Practices",
+        "icon": "git-branch",
+        "skills": [
+          "Software Testing",
+          "Git Branching",
+          "GitHub Workflows",
+          "Clean Code",
+          "Software Architecture"
+        ]
+      }
+    ]
+  }
+}

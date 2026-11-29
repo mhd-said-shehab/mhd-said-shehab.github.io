@@ -1,111 +1,201 @@
-# Mohammed Shehab — Professional Portfolio
-
-Personal portfolio website showcasing my software development projects,
-education, technical skills, hands-on experience, and growth as an
-aspiring software developer.
+# Mohammed Shehab | Developer Portfolio
 
 **Learn. Build. Solve.**
 
-## About
+A responsive personal portfolio website showcasing my education,
+programming projects, technical skills, professional experience,
+and commitment to continuous learning.
 
-I am an IT Programming student at Nova Scotia Community College (NSCC)
-in Halifax, Nova Scotia, Canada.
+## About Me
 
-This website serves as my professional portfolio and a practical web
-development project that will evolve alongside my technical skills.
+I am an IT Programming student at Nova Scotia Community College
+(NSCC), based in Halifax, Nova Scotia, Canada.
 
-## Project Status
+My interests include software development, web development,
+Android applications, databases, and practical IT solutions.
 
-Currently under development.
+I am open to internships, co-op placements, and entry-level
+IT opportunities.
+
+## Portfolio Website
+
+Planned public URL:
+
+https://mhd-said-shehab.github.io/
+
+## Features
+
+- Responsive desktop, tablet, and mobile layouts
+- Professional introduction and personal branding
+- Animated professional titles
+- JSON-driven featured project showcase
+- Technical skills and currently learning sections
+- Education and professional experience timeline
+- Academic achievements
+- Certificate showcase with PDF links
+- Professional contact information
+- Responsive mobile navigation
+- Scroll-triggered animations
+- Keyboard navigation and reduced-motion support
+- Automatic copyright year
 
 ## Technologies
 
-- HTML5 — Semantic website structure
-- CSS3 — Visual design and responsive layouts
-- JavaScript — Interactions and animations
-- SVG — Custom icons and graphics
-- JSON — Structured portfolio content (planned)
-- Git and GitHub — Version control
-- GitHub Pages — Planned website hosting
-
-## Planned Features
-
-- Responsive desktop, tablet and mobile layouts
-- Professional introduction and personal portrait
-- Animated website entrance
-- Technical skills showcase
-- Academic and personal project portfolio
-- Education and professional experience
-- Certificates and professional development
-- Public résumé access
-- Professional contact links
-- Accessible navigation
-- Reduced-motion support
+| Technology | Purpose |
+| --- | --- |
+| HTML5 | Semantic website structure |
+| CSS3 | Styling and responsive layouts |
+| JavaScript | Interactivity and dynamic content |
+| JSON | Structured portfolio data |
+| SVG | Technology and interface icons |
+| Git | Version control |
+| GitHub | Source code hosting |
+| GitHub Pages | Planned website hosting |
+| VS Code | Development environment |
 
 ## Project Structure
 
 ```text
 professional-portfolio/
-├── index.html
-├── README.md
-├── .gitignore
+├── assets/
+│   ├── icons/
+│   │   └── technologies/
+│   └── images/
 ├── css/
-│   └── style.css
+│   ├── style.css
+│   ├── sections.css
+│   └── animations.css
+├── data/
+│   ├── certificates.json
+│   ├── journey.json
+│   ├── projects.json
+│   └── skills.json
 ├── js/
-│   └── script.js
-└── assets/
-    ├── icons/
-    ├── images/
-    └── documents/
+│   ├── script.js
+│   ├── role-animation.js
+│   ├── data-loader.js
+│   └── scroll-animations.js
+├── .gitignore
+├── index.html
+└── README.md
 ```
-
-Additional files will be introduced as development progresses.
 
 ## Design System
 
-| Colour | Hex |
-|---|---|
-| Midnight Navy | `#0B1120` |
+| Element | Colour |
+| --- | --- |
+| Deep Navy | `#0B1120` |
 | Slate Blue | `#405570` |
 | Titanium Blue | `#38BDF8` |
 | Soft White | `#F8FAFC` |
 
-## Development Workflow
+The visual design emphasizes readability, consistency,
+professional presentation, and responsive accessibility.
 
-- Maintain stable versions on the `main` branch.
-- Use feature branches for substantial changes.
-- Write clear and meaningful commit messages.
-- Keep code organized and documented.
-- Test functionality before merging changes.
-- Maintain accurate project and credential information.
+## Run Locally
 
-## Running Locally
-
-Once the initial implementation is ready, clone the repository:
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/mhd-said-shehab/mhd-said-shehab.github.io.git
 ```
 
-Open the project folder in Visual Studio Code.
+### 2. Open the project
 
-A local development server will be used to preview and test the website.
+```bash
+cd mhd-said-shehab.github.io
+code .
+```
 
-## Deployment
+### 3. Start Live Server
 
-The website is intended to be hosted using GitHub Pages.
+Install the Live Server extension in Visual Studio Code.
 
-Planned URL: https://mhd-said-shehab.github.io/
+Right-click `index.html` and select **Open with Live Server**.
 
-## Connect
+A local HTTP server is required because the website uses
+JavaScript Fetch API requests to load JSON data.
 
-- [GitHub](https://github.com/mhd-said-shehab)
-- [LinkedIn](https://www.linkedin.com/in/mhd-said-shehab/)
-- [Certificates](https://github.com/mhd-said-shehab/certificates)
-- [Email](mailto:mhd.shehab.it@gmail.com)
+Opening `index.html` directly through the file system may
+prevent dynamic content from loading.
+
+## Content Management
+
+Portfolio content is separated from presentation logic.
+
+| File | Content |
+| --- | --- |
+| `projects.json` | Featured academic and personal projects |
+| `skills.json` | Technical skills and learning areas |
+| `journey.json` | Education and professional experience |
+| `certificates.json` | Course completion certificates |
+
+This structure allows portfolio content to be updated
+without rewriting the main HTML structure.
+
+## Testing
+
+Completed checks:
+
+- All four JSON data files passed syntax validation.
+- Dynamic content loads successfully through Live Server.
+
+Additional checks before and after deployment:
+
+- Responsive layouts
+- Mobile navigation
+- External links
+- Certificate PDF accessibility
+- Keyboard navigation
+- Reduced-motion behavior
+- Browser console errors
+- Public website availability
+
+## Development Status
+
+The initial portfolio implementation is complete and
+undergoing final launch preparation.
+
+Featured programming projects are identified according to
+their development and publication status.
+
+Certificates represent completed training rather than
+professional licensure or independently demonstrated mastery.
+
+## Future Improvements
+
+- Publish additional programming projects
+- Add verified project repository links
+- Include project screenshots and demonstrations
+- Expand technical documentation
+- Improve accessibility and performance
+- Continue updating professional achievements
+
+## Contact
+
+- GitHub: [mhd-said-shehab](https://github.com/mhd-said-shehab)
+- LinkedIn: [Mohammed Shehab](https://www.linkedin.com/in/mhd-said-shehab/)
+- Email: [mhd.shehab.it@gmail.com](mailto:mhd.shehab.it@gmail.com)
+- Certificates: [Certificate Collection](https://github.com/mhd-said-shehab/certificates)
+
+## Attribution
+
+Technology icons sourced from Devicon are subject to
+their respective licensing terms.
+
+Certificate documents and third-party branding remain
+the property of their respective rights holders.
+
+## Author
+
+**Mohammed Shehab**
+
+IT Programming Student | Aspiring Software Developer
+
+Halifax, Nova Scotia, Canada
 
 ---
 
 © 2026 Mohammed Shehab.
 
-Learn. Build. Solve.
+**Learn. Build. Solve.**

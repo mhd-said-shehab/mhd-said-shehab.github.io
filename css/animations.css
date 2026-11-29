@@ -1,0 +1,1113 @@
+/* ==========================================================
+   MOHAMMED SHEHAB | PROFESSIONAL PORTFOLIO
+   Learn. Build. Solve.
+
+   Animation Stylesheet
+   ----------------------------------------------------------
+   01. Animation Settings
+   02. Keyframes
+   03. Navigation Entrance
+   04. Hero Content Entrance
+   05. Professional Portrait Entrance
+   06. Decorative Effects
+   07. Technology Strip Entrance
+   08. Responsive Animations
+   09. Reduced Motion
+========================================================== */
+
+
+/* ==========================================================
+   01. ANIMATION SETTINGS
+========================================================== */
+
+:root {
+    --animation-fast: 500ms;
+    --animation-normal: 800ms;
+    --animation-slow: 1100ms;
+
+    --animation-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* ==========================================================
+   02. KEYFRAMES
+========================================================== */
+
+/* Vertical content entrance */
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Navigation entrance */
+
+@keyframes fade-down {
+    from {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* General opacity transition */
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* Portrait entrance */
+
+@keyframes portrait-enter {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(20px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0) scale(1);
+    }
+}
+
+
+/* Decorative ring entrance */
+
+@keyframes ring-enter {
+    from {
+        opacity: 0;
+        transform: scale(0.86);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* Subtle blue illumination */
+
+@keyframes ring-glow {
+    0%,
+    100% {
+        box-shadow:
+            0 0 25px rgba(56, 189, 248, 0.30),
+            0 0 80px rgba(56, 189, 248, 0.12);
+    }
+
+    50% {
+        box-shadow:
+            0 0 35px rgba(56, 189, 248, 0.45),
+            0 0 100px rgba(56, 189, 248, 0.20);
+    }
+}
+
+
+/* ==========================================================
+   03. NAVIGATION ENTRANCE
+========================================================== */
+
+.navbar {
+    animation:
+        fade-down
+        var(--animation-normal)
+        var(--animation-ease)
+        backwards;
+}
+
+
+/* ==========================================================
+   04. HERO CONTENT ENTRANCE
+========================================================== */
+
+/* Shared animation for introduction elements. */
+
+.hero-content > * {
+    animation:
+        fade-up
+        var(--animation-normal)
+        var(--animation-ease)
+        backwards;
+}
+
+
+/* Staggered animation sequence */
+
+.availability {
+    animation-delay: 40ms;
+}
+
+.hero-greeting {
+    animation-delay: 80ms;
+}
+
+.hero-name {
+    animation-delay: 120ms;
+}
+
+.hero-role {
+    animation-delay: 160ms;
+}
+
+.hero-education {
+    animation-delay: 200ms;
+}
+
+.hero-description {
+    animation-delay: 240ms;
+}
+
+
+.hero-actions {
+    animation-delay: 320ms;
+}
+
+.social-links {
+    animation-delay: 340ms;
+}
+
+.hero-location {
+    animation-delay: 350ms;
+}
+
+
+/* ==========================================================
+   05. PROFESSIONAL PORTRAIT ENTRANCE
+========================================================== */
+
+.profile-image {
+    animation:
+        portrait-enter
+        var(--animation-slow)
+        var(--animation-ease)
+        80ms
+        backwards;
+}
+
+
+/* ==========================================================
+   06. DECORATIVE EFFECTS
+========================================================== */
+
+/* Ring entrance followed by a brief illumination effect. */
+
+.portrait-ring {
+    animation:
+        ring-enter
+        800ms
+        var(--animation-ease)
+        backwards,
+
+        ring-glow
+        3s
+        ease-in-out
+        800ms
+        1;
+}
+
+
+/* Background illumination */
+
+.portrait-glow {
+    animation:
+        fade-in
+        var(--animation-slow)
+        ease-out
+        backwards;
+}
+
+
+/* Decorative programming brackets */
+
+.code-bracket {
+    animation:
+        fade-in
+        var(--animation-normal)
+        ease-out
+        300ms
+        backwards;
+}
+
+
+/* ==========================================================
+   07. TECHNOLOGY STRIP ENTRANCE
+========================================================== */
+
+.technology-strip {
+    animation:
+        fade-in
+        var(--animation-normal)
+        ease-out
+        350ms
+        backwards;
+}
+
+
+/* ==========================================================
+   08. RESPONSIVE ANIMATIONS
+========================================================== */
+
+@media (max-width: 768px) {
+
+    :root {
+        --animation-fast: 300ms;
+        --animation-normal: 500ms;
+        --animation-slow: 700ms;
+    }
+
+    .profile-image {
+        animation-delay: 0ms;
+    }
+
+    .code-bracket {
+        animation-delay: 150ms;
+    }
+}
+
+
+/* ==========================================================
+   09. REDUCED MOTION
+
+   Disable decorative animations for visitors who prefer
+   reduced motion in their operating system settings.
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .navbar,
+    .hero-content > *,
+    .profile-image,
+    .portrait-ring,
+    .portrait-glow,
+    .code-bracket,
+    .technology-strip {
+        animation: none !important;
+    }
+}
+
+/* ==========================================================
+   10. SIGNATURE BRAND ANIMATION
+   Learn. Build. Solve.
+========================================================== */
+
+/* Disable the shared entrance animation for the tagline. */
+
+.hero-content > .hero-tagline {
+    position: relative;
+    width: fit-content;
+    padding-bottom: 10px;
+    animation: none;
+}
+
+
+/* Individual brand words */
+
+.tagline-word {
+    display: inline-block;
+    font-weight: 600;
+
+    animation:
+        tagline-reveal
+        600ms
+        var(--animation-ease)
+        backwards;
+}
+
+
+/* Learn */
+
+.tagline-word:nth-child(1) {
+    color: var(--color-text);
+    animation-delay: 450ms;
+}
+
+
+/* Build */
+
+.tagline-word:nth-child(2) {
+    color: var(--color-text-secondary);
+    animation-delay: 700ms;
+}
+
+
+/* Solve */
+
+.tagline-word:nth-child(3) {
+    color: var(--color-accent);
+    animation-delay: 950ms;
+}
+
+
+/* Individual word entrance */
+
+@keyframes tagline-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+        filter: blur(3px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+
+/* Illuminated signature underline */
+
+.hero-tagline::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--color-accent),
+        transparent
+    );
+
+    animation:
+        tagline-line
+        600ms
+        var(--animation-ease)
+        1400ms
+        backwards;
+}
+
+
+@keyframes tagline-line {
+    from {
+        opacity: 0;
+        transform: scaleX(0);
+    }
+
+    to {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+}
+
+
+/* Responsive tagline alignment */
+
+@media (max-width: 768px) {
+
+    .hero-content > .hero-tagline {
+        margin-inline: auto;
+    }
+
+    .tagline-word:nth-child(1) {
+        animation-delay: 250ms;
+    }
+
+    .tagline-word:nth-child(2) {
+        animation-delay: 450ms;
+    }
+
+    .tagline-word:nth-child(3) {
+        animation-delay: 650ms;
+    }
+
+    .hero-tagline::after {
+        animation-delay: 1100ms;
+    }
+}
+
+
+/* Signature animation accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tagline-word,
+    .hero-tagline::after {
+        animation: none !important;
+    }
+}
+
+/* ==========================================================
+   11. PROFESSIONAL ROLE TYPEWRITER ANIMATION
+========================================================== */
+
+/* Accessible text for screen readers. */
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* Professional title container */
+
+.hero-role-block {
+    margin-bottom: 10px;
+    animation-delay: 160ms;
+}
+
+.hero-role-block .hero-role {
+    margin-bottom: 4px;
+}
+
+
+/* Reserve enough space for every rotating title. */
+
+.role-stage {
+    display: grid;
+    width: 100%;
+}
+
+.role-measure,
+.role-output {
+    grid-area: 1 / 1;
+    min-width: 0;
+}
+
+.role-measure {
+    visibility: hidden;
+    padding-inline-end: 0.35em;
+}
+
+.role-output {
+    overflow-wrap: anywhere;
+}
+
+
+/* Titanium blue typing cursor */
+
+#role-text::after {
+    content: "";
+    display: none;
+
+    width: 2px;
+    height: 0.9em;
+
+    margin-inline-start: 0.18em;
+
+    background-color: var(--color-accent);
+    vertical-align: -0.05em;
+}
+
+.is-typing #role-text::after {
+    display: inline-block;
+    animation: typing-cursor 800ms step-end infinite;
+}
+
+
+/* Cursor blinking effect */
+
+@keyframes typing-cursor {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+
+/* Animation control */
+
+.role-control {
+    min-height: 32px;
+    padding: 4px 0;
+
+    background: transparent;
+    border: 0;
+
+    color: var(--color-muted);
+    font-family: var(--font-primary);
+    font-size: 0.7rem;
+
+    transition: color var(--transition);
+}
+
+.role-control:hover,
+.role-control:focus-visible {
+    color: var(--color-accent);
+}
+
+
+/* Reduced-motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .is-typing #role-text::after {
+        display: none;
+        animation: none;
+    }
+
+    .role-control {
+        transition: none;
+    }
+}
+
+/* ==========================================================
+   SCROLL-TRIGGERED ANIMATION SYSTEM
+   About, Projects and Portfolio Sections
+========================================================== */
+
+
+/* ----------------------------------------------------------
+   01. Animation Configuration
+---------------------------------------------------------- */
+
+.scroll-reveal {
+    --reveal-x: 0px;
+    --reveal-y: 24px;
+    --reveal-delay: 0ms;
+    --reveal-duration: 750ms;
+    --reveal-easing: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* ----------------------------------------------------------
+   02. Animation Directions
+---------------------------------------------------------- */
+
+
+/* Reveal from the left */
+
+.scroll-reveal[data-reveal-direction="left"] {
+    --reveal-x: -24px;
+    --reveal-y: 0px;
+}
+
+
+/* Reveal from the right */
+
+.scroll-reveal[data-reveal-direction="right"] {
+    --reveal-x: 24px;
+    --reveal-y: 0px;
+}
+
+
+/* Reveal upward */
+
+.scroll-reveal[data-reveal-direction="up"] {
+    --reveal-x: 0px;
+    --reveal-y: 24px;
+}
+
+
+/* Simple fade */
+
+.scroll-reveal[data-reveal-direction="fade"] {
+    --reveal-x: 0px;
+    --reveal-y: 0px;
+}
+
+
+/* ----------------------------------------------------------
+   03. Initial Animation State
+
+   Only elements registered by JavaScript are hidden.
+   Normal content remains visible without the observer.
+---------------------------------------------------------- */
+
+.scroll-reveal:not(.is-revealed) {
+    opacity: 0;
+
+    transform: translate3d(
+        var(--reveal-x),
+        var(--reveal-y),
+        0
+    );
+}
+
+
+/* ----------------------------------------------------------
+   04. Revealed State
+---------------------------------------------------------- */
+
+.scroll-reveal.is-revealed {
+    animation-name: portfolioScrollReveal;
+    animation-duration: var(--reveal-duration);
+    animation-timing-function: var(--reveal-easing);
+    animation-delay: var(--reveal-delay);
+    animation-fill-mode: backwards;
+    animation-iteration-count: 1;
+}
+
+
+/* Scroll reveal keyframes */
+
+@keyframes portfolioScrollReveal {
+
+    from {
+        opacity: 0;
+
+        transform: translate3d(
+            var(--reveal-x),
+            var(--reveal-y),
+            0
+        );
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+
+/* ----------------------------------------------------------
+   05. About Me Timeline Animation
+---------------------------------------------------------- */
+
+
+/* Initial state of the vertical timeline */
+
+.scroll-timeline:not(.is-revealed)::before {
+    transform: scaleY(0);
+    transform-origin: top center;
+}
+
+
+/* Illuminate the timeline from top to bottom */
+
+.scroll-timeline.is-revealed::before {
+    transform-origin: top center;
+
+    animation:
+        portfolioTimelineReveal
+        1100ms
+        cubic-bezier(0.22, 1, 0.36, 1)
+        backwards;
+}
+
+
+@keyframes portfolioTimelineReveal {
+
+    from {
+        opacity: 0;
+        transform: scaleY(0);
+    }
+
+    to {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+}
+
+
+/* ----------------------------------------------------------
+   06. Section-Specific Animation Timing
+---------------------------------------------------------- */
+
+.about-content > .scroll-reveal {
+    --reveal-duration: 800ms;
+}
+
+.focus-item.scroll-reveal {
+    --reveal-duration: 650ms;
+}
+
+.stat-item.scroll-reveal {
+    --reveal-duration: 600ms;
+}
+
+.project-content.scroll-reveal,
+.project-visual.scroll-reveal {
+    --reveal-duration: 800ms;
+}
+
+.section-heading.scroll-reveal {
+    --reveal-duration: 700ms;
+}
+
+.projects-footer.scroll-reveal {
+    --reveal-duration: 600ms;
+}
+
+
+/* ----------------------------------------------------------
+   07. Keyboard Accessibility
+---------------------------------------------------------- */
+
+.scroll-reveal:focus-within {
+    opacity: 1;
+    transform: none;
+    animation: none;
+}
+
+
+/* ----------------------------------------------------------
+   08. Responsive Animation Behavior
+
+   Vertical motion prevents horizontal overflow
+   and feels more natural on mobile devices.
+---------------------------------------------------------- */
+
+@media (max-width: 768px) {
+
+    .scroll-reveal[data-reveal-direction="left"],
+    .scroll-reveal[data-reveal-direction="right"] {
+        --reveal-x: 0px;
+        --reveal-y: 18px;
+    }
+
+    .scroll-reveal {
+        --reveal-y: 18px;
+    }
+
+    .about-content > .scroll-reveal,
+    .focus-item.scroll-reveal,
+    .project-content.scroll-reveal,
+    .project-visual.scroll-reveal,
+    .section-heading.scroll-reveal {
+        --reveal-duration: 550ms;
+    }
+
+    .scroll-timeline.is-revealed::before {
+        animation-duration: 800ms;
+    }
+}
+
+
+/* Small mobile screens */
+
+@media (max-width: 480px) {
+
+    .scroll-reveal[data-reveal-direction] {
+        --reveal-x: 0px;
+        --reveal-y: 14px;
+    }
+}
+
+
+/* ----------------------------------------------------------
+   09. Reduced-Motion Accessibility
+---------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .scroll-reveal,
+    .scroll-reveal.is-revealed,
+    .scroll-reveal:not(.is-revealed) {
+        opacity: 1;
+        transform: none;
+        animation: none;
+        transition: none;
+    }
+
+    .scroll-timeline::before,
+    .scroll-timeline.is-revealed::before,
+    .scroll-timeline:not(.is-revealed)::before {
+        opacity: 1;
+        transform: none;
+        animation: none;
+    }
+}
+
+
+/* ==========================================================
+   EDUCATION & EXPERIENCE SCROLL ANIMATIONS
+========================================================== */
+
+
+/* ----------------------------------------------------------
+   01. Journey Column Heading Animations
+---------------------------------------------------------- */
+
+.journey-column-header.scroll-reveal {
+    --reveal-duration: 650ms;
+    --reveal-y: 20px;
+}
+
+
+/* ----------------------------------------------------------
+   02. Timeline Entry Animations
+---------------------------------------------------------- */
+
+.journey-item.scroll-reveal {
+    --reveal-duration: 750ms;
+}
+
+
+/* Education entries reveal from the left. */
+
+.journey-education
+.journey-item.scroll-reveal[data-reveal-direction="left"] {
+    --reveal-x: -28px;
+    --reveal-y: 0px;
+}
+
+
+/* Experience entries reveal from the right. */
+
+.journey-experience
+.journey-item.scroll-reveal[data-reveal-direction="right"] {
+    --reveal-x: 28px;
+    --reveal-y: 0px;
+}
+
+
+/* ----------------------------------------------------------
+   03. Planned Education Animation
+---------------------------------------------------------- */
+
+/* Future education uses a fade without movement. */
+
+.journey-item-planned.scroll-reveal {
+    --reveal-duration: 900ms;
+    --reveal-x: 0px;
+    --reveal-y: 0px;
+}
+
+
+/* ----------------------------------------------------------
+   04. Vertical Timeline Connector Animation
+---------------------------------------------------------- */
+
+/* Keep the connector anchored at its top. */
+
+.journey-item.scroll-reveal:not(:last-child)::after {
+    transform-origin: top;
+}
+
+
+/* Hide the connector before its entry becomes visible. */
+
+.journey-item.scroll-reveal:not(.is-revealed):not(:last-child)::after {
+    transform: scaleY(0);
+}
+
+
+/* Extend the connector when its timeline entry appears. */
+
+.journey-item.scroll-reveal.is-revealed:not(:last-child)::after {
+    animation-name: journeyConnectorReveal;
+    animation-duration: 1100ms;
+    animation-delay: var(--reveal-delay, 0ms);
+    animation-timing-function: cubic-bezier(
+        0.22,
+        1,
+        0.36,
+        1
+    );
+    animation-fill-mode: backwards;
+}
+
+@keyframes journeyConnectorReveal {
+
+    from {
+        transform: scaleY(0);
+    }
+
+    to {
+        transform: scaleY(1);
+    }
+}
+
+
+/* ----------------------------------------------------------
+   05. Timeline Marker Animation
+---------------------------------------------------------- */
+
+/* Animate current education and employment markers once. */
+
+.journey-item-current.is-revealed .journey-marker {
+    animation: journeyMarkerGlow
+        900ms
+        var(--reveal-delay, 0ms)
+        ease-out
+        1;
+}
+
+@keyframes journeyMarkerGlow {
+
+    0% {
+        box-shadow:
+            0 0 0 rgba(56, 189, 248, 0);
+    }
+
+    50% {
+        box-shadow:
+            0 0 24px rgba(56, 189, 248, 0.4);
+    }
+
+    100% {
+        box-shadow:
+            0 0 16px rgba(56, 189, 248, 0.15);
+    }
+}
+
+
+/* ----------------------------------------------------------
+   06. Responsive Animation Behavior
+---------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+
+    .journey-item.scroll-reveal[data-reveal-direction="left"],
+    .journey-item.scroll-reveal[data-reveal-direction="right"] {
+        --reveal-x: 0px;
+        --reveal-y: 20px;
+        --reveal-duration: 650ms;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .journey-column-header.scroll-reveal {
+        --reveal-duration: 500ms;
+        --reveal-y: 16px;
+    }
+
+    .journey-item.scroll-reveal[data-reveal-direction="left"],
+    .journey-item.scroll-reveal[data-reveal-direction="right"] {
+        --reveal-x: 0px;
+        --reveal-y: 16px;
+        --reveal-duration: 550ms;
+    }
+
+    .journey-item-planned.scroll-reveal {
+        --reveal-duration: 600ms;
+        --reveal-x: 0px;
+        --reveal-y: 0px;
+    }
+
+    .journey-item.scroll-reveal.is-revealed:not(:last-child)::after {
+        animation-duration: 750ms;
+    }
+}
+
+
+/* ----------------------------------------------------------
+   07. Reduced-Motion Accessibility
+---------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .journey-column-header.scroll-reveal,
+    .journey-item.scroll-reveal {
+        opacity: 1;
+        transform: none;
+        animation: none;
+        transition: none;
+    }
+
+    .journey-item.scroll-reveal:not(:last-child)::after,
+    .journey-item.scroll-reveal:not(.is-revealed):not(:last-child)::after,
+    .journey-item.scroll-reveal.is-revealed:not(:last-child)::after {
+        transform: none;
+        animation: none;
+    }
+
+    .journey-item-current.is-revealed .journey-marker {
+        animation: none;
+    }
+}
+
+
+/* ==========================================================
+   CERTIFICATES & PROFESSIONAL DEVELOPMENT SCROLL ANIMATIONS
+========================================================== */
+
+
+/* ----------------------------------------------------------
+   01. Certificate Card Reveal
+---------------------------------------------------------- */
+
+.certificate-card.scroll-reveal {
+    --reveal-duration: 650ms;
+    --reveal-x: 0px;
+    --reveal-y: 24px;
+}
+
+
+/* ----------------------------------------------------------
+   02. Certificate Collection Footer
+---------------------------------------------------------- */
+
+.certificates-footer.scroll-reveal {
+    --reveal-duration: 700ms;
+    --reveal-x: 0px;
+    --reveal-y: 20px;
+}
+
+
+/* ----------------------------------------------------------
+   03. Responsive Animation Behavior
+---------------------------------------------------------- */
+
+@media (max-width: 768px) {
+
+    .certificate-card.scroll-reveal {
+        --reveal-duration: 500ms;
+        --reveal-y: 16px;
+    }
+
+    .certificates-footer.scroll-reveal {
+        --reveal-duration: 550ms;
+        --reveal-y: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .certificate-card.scroll-reveal {
+        --reveal-y: 12px;
+    }
+}
+
+
+/* ----------------------------------------------------------
+   04. Reduced-Motion Accessibility
+---------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .certificate-card.scroll-reveal,
+    .certificate-card.scroll-reveal:not(.is-revealed),
+    .certificates-footer.scroll-reveal,
+    .certificates-footer.scroll-reveal:not(.is-revealed) {
+        opacity: 1;
+        transform: none;
+        animation: none;
+        transition: none;
+    }
+}
+
+
+/* ==========================================================
+   END OF CERTIFICATE SCROLL ANIMATIONS
+========================================================== */

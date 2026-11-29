@@ -1,0 +1,113 @@
+{
+    "repositoryUrl": "https://github.com/mhd-said-shehab/certificates",
+    "certificates": [
+        {
+            "id": "html-essentials",
+            "title": "HTML Essentials",
+            "issuer": "Cisco Networking Academy",
+            "issuerShort": "Cisco",
+            "completionDate": "2025-11-04",
+            "category": "technical",
+            "categoryLabel": "Technical Development",
+            "icon": "globe",
+            "description": "Foundational training in HTML, web page structure and semantic markup.",
+            "skills": [
+                "HTML",
+                "Web Development",
+                "Semantic HTML"
+            ],
+            "credentialUrl": "https://github.com/mhd-said-shehab/certificates/blob/main/credentials/cisco/html-essentials.pdf",
+            "featured": true
+        },
+        {
+            "id": "introduction-to-linux",
+            "title": "Introduction to Linux",
+            "issuer": "LinkedIn Learning",
+            "issuerShort": "LinkedIn",
+            "completionDate": "2026-01-08",
+            "category": "technical",
+            "categoryLabel": "Technical Development",
+            "icon": "terminal",
+            "description": "Foundational training in Linux operating systems and command-line environments.",
+            "skills": [
+                "Linux",
+                "Operating Systems",
+                "Command Line"
+            ],
+            "credentialUrl": "https://github.com/mhd-said-shehab/certificates/blob/main/credentials/linkedin-learning/introduction-to-linux.pdf",
+            "featured": true
+        },
+        {
+            "id": "learning-linux-shell-scripting",
+            "title": "Learning Linux Shell Scripting",
+            "issuer": "LinkedIn Learning",
+            "issuerShort": "LinkedIn",
+            "completionDate": "2026-03-02",
+            "category": "technical",
+            "categoryLabel": "Technical Development",
+            "icon": "terminal",
+            "description": "Training in Linux shell scripting and command-line automation.",
+            "skills": [
+                "Linux",
+                "Shell Scripting",
+                "Automation"
+            ],
+            "credentialUrl": "https://github.com/mhd-said-shehab/certificates/blob/main/credentials/linkedin-learning/learning-linux-shell-scripting.pdf",
+            "featured": true
+        },
+        {
+            "id": "raspberry-pi-essential-training",
+            "title": "Raspberry Pi Essential Training",
+            "issuer": "LinkedIn Learning",
+            "issuerShort": "LinkedIn",
+            "completionDate": "2026-03-25",
+            "category": "technical",
+            "categoryLabel": "Technical Development",
+            "icon": "monitor",
+            "description": "Foundational training in Raspberry Pi hardware and Internet of Things concepts.",
+            "skills": [
+                "Raspberry Pi",
+                "Hardware",
+                "Internet of Things (IoT)"
+            ],
+            "credentialUrl": "https://github.com/mhd-said-shehab/certificates/blob/main/credentials/linkedin-learning/raspberry-pi-essential-training.pdf",
+            "featured": true
+        },
+        {
+            "id": "building-business-relationships",
+            "title": "Building Business Relationships",
+            "issuer": "LinkedIn Learning",
+            "issuerShort": "LinkedIn",
+            "completionDate": "2026-09-21",
+            "category": "professional",
+            "categoryLabel": "Professional Development",
+            "icon": "users",
+            "description": "Professional development focused on building effective business relationships and workplace communication.",
+            "skills": [
+                "Communication",
+                "Business Relationships",
+                "Collaboration"
+            ],
+            "credentialUrl": "https://github.com/mhd-said-shehab/certificates/blob/main/credentials/linkedin-learning/building-business-relationships.pdf",
+            "featured": true
+        },
+        {
+            "id": "mastering-self-motivation-2020",
+            "title": "Mastering Self-Motivation (2020)",
+            "issuer": "LinkedIn Learning",
+            "issuerShort": "LinkedIn",
+            "completionDate": "2026-10-14",
+            "category": "professional",
+            "categoryLabel": "Professional Development",
+            "icon": "award",
+            "description": "Professional development focused on persistence, self-motivation and effective self-management.",
+            "skills": [
+                "Self-Motivation",
+                "Persistence",
+                "Self-Management"
+            ],
+            "credentialUrl": "https://github.com/mhd-said-shehab/certificates/blob/main/credentials/linkedin-learning/mastering-self-motivation-2020.pdf",
+            "featured": true
+        }
+    ]
+}
