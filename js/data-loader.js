@@ -12,7 +12,10 @@
    06. Technical Skills Components
    07. Technical Skills Rendering
    08. Asynchronous Skills Data Loading
-   09. Initialization
+   09. Education & Experience Components
+   10. Journey Rendering
+   11. Asynchronous Journey Data Loading
+   12. Initialization
 ========================================================== */
 
 "use strict";
@@ -24,7 +27,8 @@
 
 const portfolioDataConfig = {
     projectsPath: "data/projects.json",
-    skillsPath: "data/skills.json"
+    skillsPath: "data/skills.json",
+    journeyPath: "data/journey.json"
 };
 
 
@@ -640,6 +644,35 @@ async function loadFeaturedProjects() {
 
 const portfolioSkillIcons = new Map([
 
+    // Education and experience icons.
+
+    ["graduation-cap", [
+        "m2 10 10-5 10 5-10 5-10-5Z",
+        "M6 12v5c4 3 8 3 12 0v-5",
+        "M22 10v7"
+    ]],
+
+    ["briefcase", [
+        "M3 7h18v14H3z",
+        "M8 7V3h8v4",
+        "M3 13h18",
+        "M10 12h4v3h-4z"
+    ]],
+
+    ["users", [
+        "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
+        "M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z",
+        "M22 21v-2a4 4 0 0 0-3-4",
+        "M16 3a4 4 0 0 1 0 8"
+    ]],
+
+    ["award", [
+        "M18 8a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z",
+        "m8 13-2 9 6-3 6 3-2-9"
+    ]],
+
+    // Technical skills icons.
+
     ["code", [
         "m8 6-6 6 6 6",
         "m16 6 6 6-6 6",
@@ -1164,7 +1197,659 @@ async function loadTechnicalSkills() {
 
 
 /* ==========================================================
-   09. INITIALIZATION
+   09. EDUCATION & EXPERIENCE COMPONENTS
+========================================================== */
+
+
+/* ----------------------------------------------------------
+   09.1. Journey Data Validation
+---------------------------------------------------------- */
+
+function isValidJourneyEntry(entry, type) {
+
+    if (!entry || typeof entry !== "object") {
+        return false;
+    }
+
+    const validStatuses = [
+        "planned",
+        "current",
+        "completed"
+    ];
+
+    const hasRequiredFields =
+        typeof entry.id === "string" &&
+        entry.id.trim() !== "" &&
+        typeof entry.period === "string" &&
+        typeof entry.description === "string" &&
+        validStatuses.includes(entry.status);
+
+    if (!hasRequiredFields) {
+        return false;
+    }
+
+    if (type === "education") {
+
+        return (
+            typeof entry.institution === "string" &&
+            typeof entry.qualification === "string"
+        );
+    }
+
+    return (
+        typeof entry.organization === "string" &&
+        typeof entry.role === "string"
+    );
+}
+
+
+/* ----------------------------------------------------------
+   09.2. Journey Status
+---------------------------------------------------------- */
+
+function createJourneyStatus(entry) {
+
+    const status = createPortfolioElement(
+        "span",
+        `journey-status journey-status-${entry.status}`
+    );
+
+    const indicator = createPortfolioElement(
+        "span",
+        "journey-status-dot"
+    );
+
+    indicator.setAttribute("aria-hidden", "true");
+
+    const label = createPortfolioElement(
+        "span",
+        "journey-status-label",
+        entry.statusLabel || entry.status
+    );
+
+    status.append(indicator, label);
+
+    return status;
+}
+
+
+/* ----------------------------------------------------------
+   09.3. Journey Detail Lists
+---------------------------------------------------------- */
+
+function createJourneyDetails(title, items) {
+
+    if (!Array.isArray(items)) {
+        return null;
+    }
+
+    const validItems = items.filter(item =>
+        typeof item === "string" &&
+        item.trim() !== ""
+    );
+
+    if (validItems.length === 0) {
+        return null;
+    }
+
+    const wrapper = createPortfolioElement(
+        "div",
+        "journey-details"
+    );
+
+    const heading = createPortfolioElement(
+        "h5",
+        "journey-details-heading",
+        title
+    );
+
+    const list = createPortfolioElement(
+        "ul",
+        "journey-details-list"
+    );
+
+    validItems.forEach(item => {
+
+        list.appendChild(
+            createPortfolioElement(
+                "li",
+                "journey-details-item",
+                item
+            )
+        );
+    });
+
+    wrapper.append(heading, list);
+
+    return wrapper;
+}
+
+
+/* ----------------------------------------------------------
+   09.4. Academic Achievements
+---------------------------------------------------------- */
+
+function createAcademicAchievements(achievements) {
+
+    if (!Array.isArray(achievements)) {
+        return null;
+    }
+
+    const validAchievements = achievements.filter(
+        achievement =>
+            achievement &&
+            typeof achievement.title === "string" &&
+            typeof achievement.grade === "string"
+    );
+
+    if (validAchievements.length === 0) {
+        return null;
+    }
+
+    const wrapper = createPortfolioElement(
+        "div",
+        "academic-achievements"
+    );
+
+    const header = createPortfolioElement(
+        "div",
+        "academic-achievements-header"
+    );
+
+    const icon = createPortfolioElement(
+        "div",
+        "academic-achievements-icon"
+    );
+
+    icon.appendChild(
+        createSkillIcon("award")
+    );
+
+    const heading = createPortfolioElement(
+        "h5",
+        "academic-achievements-title",
+        "Academic Highlights"
+    );
+
+    header.append(icon, heading);
+
+    // Automatically count courses with perfect grades.
+
+    const perfectGrades = validAchievements.filter(
+        achievement => achievement.grade === "100%"
+    ).length;
+
+    const summary = createPortfolioElement(
+        "p",
+        "academic-achievements-summary",
+        perfectGrades > 0
+            ? `Achieved 100% in ${perfectGrades} ${
+                perfectGrades === 1 ? "course" : "courses"
+            }.`
+            : "Selected academic achievements."
+    );
+
+    const list = createPortfolioElement(
+        "ul",
+        "academic-achievements-list"
+    );
+
+    validAchievements.forEach(achievement => {
+
+        const item = createPortfolioElement(
+            "li",
+            "academic-achievement"
+        );
+
+        const course = createPortfolioElement(
+            "span",
+            "academic-course",
+            achievement.title
+        );
+
+        const grade = createPortfolioElement(
+            "span",
+            "academic-grade",
+            achievement.grade
+        );
+
+        item.append(course, grade);
+
+        list.appendChild(item);
+    });
+
+    wrapper.append(header, summary, list);
+
+    return wrapper;
+}
+
+
+/* ----------------------------------------------------------
+   09.5. Journey Technology and Skill Tags
+---------------------------------------------------------- */
+
+function createJourneyTags(title, skills) {
+
+    if (!Array.isArray(skills)) {
+        return null;
+    }
+
+    const validSkills = skills.filter(skill =>
+        typeof skill === "string" &&
+        skill.trim() !== ""
+    );
+
+    if (validSkills.length === 0) {
+        return null;
+    }
+
+    const wrapper = createPortfolioElement(
+        "div",
+        "journey-tags"
+    );
+
+    const heading = createPortfolioElement(
+        "h5",
+        "journey-details-heading",
+        title
+    );
+
+    wrapper.append(
+        heading,
+        createSkillTags(validSkills)
+    );
+
+    return wrapper;
+}
+
+
+/* ----------------------------------------------------------
+   09.6. Complete Journey Card
+---------------------------------------------------------- */
+
+function createJourneyCard(entry, type) {
+
+    const isEducation = type === "education";
+
+    const item = createPortfolioElement(
+        "li",
+        `journey-item journey-item-${entry.status}`
+    );
+
+    const marker = createPortfolioElement(
+        "div",
+        "journey-marker"
+    );
+
+    marker.setAttribute("aria-hidden", "true");
+
+    marker.appendChild(
+        createSkillIcon(
+            entry.icon ||
+            (isEducation ? "graduation-cap" : "briefcase")
+        )
+    );
+
+    const card = createPortfolioElement(
+        "article",
+        `journey-card journey-card-${entry.status}`
+    );
+
+    card.id = `journey-${entry.id}`;
+
+    const metadata = createPortfolioElement(
+        "div",
+        "journey-metadata"
+    );
+
+    const period = createPortfolioElement(
+        "span",
+        "journey-period",
+        entry.period
+    );
+
+    metadata.append(
+        period,
+        createJourneyStatus(entry)
+    );
+
+    const title = createPortfolioElement(
+        "h4",
+        "journey-card-title",
+        isEducation
+            ? entry.institution
+            : entry.role
+    );
+
+    title.id = `journey-title-${entry.id}`;
+
+    card.setAttribute(
+        "aria-labelledby",
+        title.id
+    );
+
+    const subtitle = createPortfolioElement(
+        "p",
+        "journey-card-subtitle",
+        isEducation
+            ? entry.qualification
+            : entry.organization
+    );
+
+    card.append(
+        metadata,
+        title,
+        subtitle
+    );
+
+    // Display the location when available.
+
+    if (
+        typeof entry.location === "string" &&
+        entry.location.trim()
+    ) {
+
+        const location = createPortfolioElement(
+            "p",
+            "journey-location",
+            entry.location
+        );
+
+        card.appendChild(location);
+    }
+
+    // Experience type:
+    // employment, technical experience or volunteering.
+
+    if (
+        !isEducation &&
+        typeof entry.type === "string" &&
+        entry.type.trim()
+    ) {
+
+        const experienceType = createPortfolioElement(
+            "span",
+            "journey-experience-type",
+            entry.type
+        );
+
+        card.appendChild(experienceType);
+    }
+
+    const description = createPortfolioElement(
+        "p",
+        "journey-description",
+        entry.description
+    );
+
+    card.appendChild(description);
+
+    // Education-specific information.
+
+    if (isEducation) {
+
+        const achievements = createAcademicAchievements(
+            entry.achievements
+        );
+
+        const highlights = createJourneyTags(
+            "Areas of Study",
+            entry.highlights
+        );
+
+        if (achievements) {
+            card.appendChild(achievements);
+        }
+
+        if (highlights) {
+            card.appendChild(highlights);
+        }
+
+    } else {
+
+        // Experience-specific information.
+
+        const responsibilities = createJourneyDetails(
+            "Key Responsibilities",
+            entry.responsibilities
+        );
+
+        const skills = createJourneyTags(
+            "Skills Developed",
+            entry.skills
+        );
+
+        if (responsibilities) {
+            card.appendChild(responsibilities);
+        }
+
+        if (skills) {
+            card.appendChild(skills);
+        }
+    }
+
+    item.append(marker, card);
+
+    return item;
+}
+
+
+/* ----------------------------------------------------------
+   09.7. Journey Timeline Column
+---------------------------------------------------------- */
+
+function createJourneyColumn(entries, type) {
+
+    const isEducation = type === "education";
+
+    const column = createPortfolioElement(
+        "section",
+        `journey-column journey-${type}`
+    );
+
+    const header = createPortfolioElement(
+        "div",
+        "journey-column-header"
+    );
+
+    const icon = createPortfolioElement(
+        "div",
+        "journey-column-icon"
+    );
+
+    icon.appendChild(
+        createSkillIcon(
+            isEducation ? "graduation-cap" : "briefcase"
+        )
+    );
+
+    const title = createPortfolioElement(
+        "h3",
+        "journey-column-title",
+        isEducation
+            ? "Education"
+            : "Professional Experience"
+    );
+
+    title.id = `journey-column-title-${type}`;
+
+    column.setAttribute(
+        "aria-labelledby",
+        title.id
+    );
+
+    header.append(icon, title);
+
+    const timeline = createPortfolioElement(
+        "ol",
+        "journey-timeline"
+    );
+
+    const validEntries = entries.filter(entry =>
+        isValidJourneyEntry(entry, type)
+    );
+
+    validEntries.forEach(entry => {
+
+        timeline.appendChild(
+            createJourneyCard(entry, type)
+        );
+    });
+
+    column.appendChild(header);
+
+    if (validEntries.length > 0) {
+
+        column.appendChild(timeline);
+
+    } else {
+
+        column.appendChild(
+            createPortfolioElement(
+                "p",
+                "journey-empty",
+                "Additional information will be added here."
+            )
+        );
+    }
+
+    return column;
+}
+
+
+/* ==========================================================
+   10. JOURNEY RENDERING
+========================================================== */
+
+function renderJourney(data, container) {
+
+    const grid = createPortfolioElement(
+        "div",
+        "journey-grid"
+    );
+
+    const educationColumn = createJourneyColumn(
+        data.education,
+        "education"
+    );
+
+    const experienceColumn = createJourneyColumn(
+        data.experience,
+        "experience"
+    );
+
+    grid.append(
+        educationColumn,
+        experienceColumn
+    );
+
+    container.replaceChildren(grid);
+}
+
+
+/* ==========================================================
+   11. ASYNCHRONOUS JOURNEY DATA LOADING
+========================================================== */
+
+async function loadJourney() {
+
+    const container = document.getElementById(
+        "journey-content"
+    );
+
+    const statusMessage = document.getElementById(
+        "journey-status"
+    );
+
+    // Stop safely if the HTML section does not exist.
+
+    if (!container) {
+        return;
+    }
+
+    container.setAttribute("aria-busy", "true");
+
+    if (statusMessage) {
+
+        statusMessage.hidden = false;
+
+        statusMessage.textContent =
+            "Loading education and experience...";
+    }
+
+    try {
+
+        // JSON files must be served through HTTP or HTTPS.
+
+        if (window.location.protocol === "file:") {
+
+            throw new Error(
+                "Use a local HTTP server to load journey data."
+            );
+        }
+
+        const response = await fetch(
+            portfolioDataConfig.journeyPath
+        );
+
+        if (!response.ok) {
+
+            throw new Error(
+                `Journey request failed: ${response.status}`
+            );
+        }
+
+        const data = await response.json();
+
+        if (
+            !data ||
+            !Array.isArray(data.education) ||
+            !Array.isArray(data.experience)
+        ) {
+
+            throw new Error(
+                "Invalid education and experience data."
+            );
+        }
+
+        renderJourney(
+            data,
+            container
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Unable to load education and experience:",
+            error
+        );
+
+        const message = createPortfolioElement(
+            "p",
+            "journey-error",
+            "Education and experience are temporarily unavailable."
+        );
+
+        container.replaceChildren(message);
+
+    } finally {
+
+        if (statusMessage) {
+
+            statusMessage.textContent = "";
+            statusMessage.hidden = true;
+        }
+
+        container.setAttribute(
+            "aria-busy",
+            "false"
+        );
+    }
+}
+
+
+/* ==========================================================
+   12. INITIALIZATION
 ========================================================== */
 
 function initializePortfolioData() {
@@ -1177,6 +1862,11 @@ function initializePortfolioData() {
     // Load technical skills and current learning.
 
     loadTechnicalSkills();
+
+
+    // Load education and professional experience.
+
+    loadJourney();
 }
 
 

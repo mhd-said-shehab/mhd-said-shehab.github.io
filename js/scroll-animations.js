@@ -10,7 +10,8 @@
    04. Featured Project Animations
    05. Dynamic Project Content Detection
    06. Technical Skills Animations
-   07. Initialization
+   07. Education & Experience Animations
+   08. Initialization
 ========================================================== */
 
 "use strict";
@@ -319,15 +320,9 @@
        06.1. Skill Card Registration
     ------------------------------------------------------ */
 
-    /**
-     * Register technical skill cards and learning groups
-     * using staggered upward reveal animations.
-     */
-
     function registerSkillsAnimations() {
 
-        // Technical skill cards:
-        // reveal individually with staggered timing.
+        // Technical skill cards.
 
         registerGroup(
             "#skills-content .skill-card",
@@ -361,11 +356,6 @@
        06.2. Dynamic Skills Content Detection
     ------------------------------------------------------ */
 
-    /**
-     * Detect skill cards generated asynchronously
-     * from data/skills.json.
-     */
-
     function observeDynamicSkills() {
 
         const skillsContainer = document.getElementById(
@@ -388,8 +378,6 @@
             return;
         }
 
-
-        // Detect dynamically generated skill components.
 
         const skillsObserver = new MutationObserver(
             mutations => {
@@ -418,7 +406,138 @@
 
 
     /* ======================================================
-       07. INITIALIZATION
+       07. EDUCATION & EXPERIENCE ANIMATIONS
+    ====================================================== */
+
+
+    /* ------------------------------------------------------
+       07.1. Journey Animation Registration
+    ------------------------------------------------------ */
+
+    /**
+     * Register education and professional experience
+     * timeline entries generated from journey.json.
+     */
+
+    function registerJourneyAnimations() {
+
+        // Education and Experience column headings.
+
+        registerGroup(
+            "#journey-content .journey-column-header",
+            "up",
+            100
+        );
+
+
+        // Education timeline entries.
+
+        const educationEntries = document.querySelectorAll(
+            "#journey-content .journey-education .journey-item"
+        );
+
+        educationEntries.forEach((entry, index) => {
+
+            const isPlanned = entry.classList.contains(
+                "journey-item-planned"
+            );
+
+
+            // Planned education uses a subtle fade.
+            // Current and completed education reveal
+            // from the left.
+
+            const direction = isPlanned
+                ? "fade"
+                : "left";
+
+            const delay = Math.min(
+                index * 120,
+                360
+            );
+
+            registerReveal(
+                entry,
+                direction,
+                delay
+            );
+        });
+
+
+        // Professional Experience timeline entries:
+        // reveal from the right.
+
+        registerGroup(
+            "#journey-content .journey-experience .journey-item",
+            "right",
+            120
+        );
+    }
+
+
+    /* ------------------------------------------------------
+       07.2. Dynamic Journey Content Detection
+    ------------------------------------------------------ */
+
+    /**
+     * Observe the Journey container because its content
+     * is loaded asynchronously by data-loader.js.
+     */
+
+    function observeDynamicJourney() {
+
+        const journeyContainer = document.getElementById(
+            "journey-content"
+        );
+
+        if (!journeyContainer) {
+            return;
+        }
+
+
+        // Register any existing timeline entries.
+
+        registerJourneyAnimations();
+
+
+        // Keep dynamically added content visible
+        // if MutationObserver is unavailable.
+
+        if (!("MutationObserver" in window)) {
+            return;
+        }
+
+
+        // Detect newly inserted Journey content.
+
+        const journeyObserver = new MutationObserver(
+            mutations => {
+
+                const hasNewContent = mutations.some(
+                    mutation =>
+                        mutation.addedNodes.length > 0
+                );
+
+                if (hasNewContent) {
+
+                    registerJourneyAnimations();
+                }
+            }
+        );
+
+
+        journeyObserver.observe(
+            journeyContainer,
+            {
+                childList: true,
+                subtree: true
+            }
+        );
+    }
+
+
+    /* ======================================================
+       08. INITIALIZATION
     ====================================================== */
 
     function initializeScrollAnimations() {
@@ -480,6 +599,11 @@
         // Technical Skills section.
 
         observeDynamicSkills();
+
+
+        // Education & Experience section.
+
+        observeDynamicJourney();
 
 
         // Contact section.

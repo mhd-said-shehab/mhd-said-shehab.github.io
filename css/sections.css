@@ -13,6 +13,7 @@
    07. Reduced Motion
    08. Featured Projects
    09. Technical Skills
+   10. Education & Experience
 ========================================================== */
 
 
@@ -1831,5 +1832,909 @@
 
 
 /* ==========================================================
-   END OF TECHNICAL SKILLS STYLING
+   10. EDUCATION & EXPERIENCE
+   Academic journey and professional development
+========================================================== */
+
+
+/* ----------------------------------------------------------
+   10.1. Section Layout
+---------------------------------------------------------- */
+
+.journey-section {
+    position: relative;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(56, 189, 248, 0.035),
+            transparent 55%
+        ),
+        var(--color-background);
+
+    border-top: 1px solid var(--color-border);
+}
+
+.journey-heading .section-line {
+    width: 2px;
+    height: 48px;
+
+    margin-top: 28px;
+    margin-bottom: 0;
+    margin-inline: auto;
+
+    background: linear-gradient(
+        to bottom,
+        var(--color-accent),
+        transparent
+    );
+}
+
+.journey-content {
+    min-width: 0;
+}
+
+
+/* ----------------------------------------------------------
+   10.2. Two-Column Journey Grid
+---------------------------------------------------------- */
+
+.journey-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    align-items: start;
+
+    gap: clamp(32px, 5vw, 72px);
+}
+
+.journey-column {
+    min-width: 0;
+}
+
+
+/* ----------------------------------------------------------
+   10.3. Timeline Column Headings
+---------------------------------------------------------- */
+
+.journey-column-header {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+    margin-bottom: 36px;
+}
+
+.journey-column-icon {
+    display: grid;
+    place-items: center;
+
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+
+    color: var(--color-accent);
+    background-color: rgba(56, 189, 248, 0.07);
+
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: var(--radius-medium);
+}
+
+.journey-column-icon svg {
+    display: block;
+
+    width: 28px;
+    height: 28px;
+}
+
+.journey-column-title {
+    color: var(--color-text);
+
+    font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+    font-weight: 700;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ----------------------------------------------------------
+   10.4. Vertical Timeline
+---------------------------------------------------------- */
+
+.journey-timeline {
+    display: flex;
+    flex-direction: column;
+
+    gap: 28px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.journey-item {
+    position: relative;
+
+    min-width: 0;
+    padding-left: 58px;
+}
+
+
+/* Timeline connector between entries */
+
+.journey-item:not(:last-child)::after {
+    content: "";
+
+    position: absolute;
+
+    top: 24px;
+    bottom: -52px;
+    left: 19px;
+
+    width: 2px;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(56, 189, 248, 0.6),
+        rgba(56, 189, 248, 0.15)
+    );
+
+    pointer-events: none;
+}
+
+
+/* Dashed connector for future education */
+
+.journey-item-planned:not(:last-child)::after {
+    width: 0;
+
+    background: none;
+
+    border-left: 2px dashed var(--color-secondary);
+}
+
+
+/* ----------------------------------------------------------
+   10.5. Timeline Markers
+---------------------------------------------------------- */
+
+.journey-marker {
+    position: absolute;
+
+    top: 4px;
+    left: 0;
+
+    z-index: 2;
+
+    display: grid;
+    place-items: center;
+
+    width: 40px;
+    height: 40px;
+
+    color: var(--color-accent);
+    background-color: var(--color-background);
+
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 50%;
+
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition),
+        background-color var(--transition);
+}
+
+.journey-marker svg {
+    display: block;
+
+    width: 20px;
+    height: 20px;
+}
+
+.journey-item-current .journey-marker {
+    border-color: var(--color-accent);
+
+    box-shadow:
+        0 0 16px rgba(56, 189, 248, 0.15);
+}
+
+.journey-item-planned .journey-marker {
+    color: var(--color-muted);
+
+    border: 1px dashed var(--color-secondary);
+
+    box-shadow: none;
+}
+
+
+/* ----------------------------------------------------------
+   10.6. Journey Cards
+---------------------------------------------------------- */
+
+.journey-card {
+    position: relative;
+
+    min-width: 0;
+    padding: 26px;
+
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+
+    transition:
+        transform var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+.journey-card-current {
+    border-color: rgba(56, 189, 248, 0.45);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(56, 189, 248, 0.035),
+            transparent 70%
+        ),
+        var(--color-surface);
+
+    box-shadow:
+        0 0 20px rgba(56, 189, 248, 0.035);
+}
+
+
+/* Future education:
+   visually distinct without reducing readability. */
+
+.journey-card-planned {
+    background-color: #111827;
+
+    border: 1px dashed var(--color-secondary);
+}
+
+
+/* ----------------------------------------------------------
+   10.7. Dates and Status Indicators
+---------------------------------------------------------- */
+
+.journey-metadata {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.journey-period {
+    color: var(--color-accent);
+
+    font-family: var(--font-code);
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.6;
+
+    text-transform: uppercase;
+
+    overflow-wrap: anywhere;
+}
+
+.journey-status {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 6px;
+    padding: 4px 9px;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+
+    font-size: 0.68rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.journey-status-dot {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+
+    background-color: currentColor;
+    border-radius: 50%;
+}
+
+.journey-status-current {
+    color: var(--color-success);
+
+    background-color: rgba(74, 222, 128, 0.06);
+
+    border-color: rgba(74, 222, 128, 0.2);
+}
+
+.journey-status-planned {
+    color: var(--color-muted);
+
+    background-color: rgba(148, 163, 184, 0.06);
+
+    border-color: rgba(148, 163, 184, 0.2);
+}
+
+.journey-status-completed {
+    color: var(--color-text-secondary);
+
+    background-color: var(--color-background);
+}
+
+
+/* ----------------------------------------------------------
+   10.8. Journey Card Typography
+---------------------------------------------------------- */
+
+.journey-card-title {
+    margin: 0 0 8px;
+
+    color: var(--color-text);
+
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    font-weight: 700;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+.journey-card-subtitle {
+    margin-bottom: 6px;
+
+    color: var(--color-accent);
+
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.journey-location {
+    margin-bottom: 12px;
+
+    color: var(--color-muted);
+
+    font-size: 0.78rem;
+}
+
+.journey-experience-type {
+    display: inline-block;
+
+    margin-bottom: 14px;
+    padding: 5px 10px;
+
+    color: var(--color-text-secondary);
+    background-color: var(--color-background);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+
+    font-size: 0.72rem;
+    font-weight: 500;
+}
+
+.journey-description {
+    margin-top: 14px;
+
+    color: var(--color-text-secondary);
+
+    font-size: 0.9rem;
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* Muted typography for planned education */
+
+.journey-card-planned .journey-card-title,
+.journey-card-planned .journey-card-subtitle,
+.journey-card-planned .journey-period {
+    color: var(--color-muted);
+}
+
+.journey-card-planned .journey-description {
+    color: var(--color-muted);
+}
+
+
+/* ----------------------------------------------------------
+   10.9. Responsibilities and Detail Lists
+---------------------------------------------------------- */
+
+.journey-details {
+    margin-top: 24px;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--color-border);
+}
+
+.journey-details-heading {
+    margin: 0 0 14px;
+
+    color: var(--color-text);
+
+    font-size: 0.88rem;
+    font-weight: 650;
+    line-height: 1.5;
+}
+
+.journey-details-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.journey-details-item {
+    position: relative;
+
+    padding-left: 16px;
+
+    color: var(--color-text-secondary);
+
+    font-size: 0.84rem;
+    line-height: 1.7;
+}
+
+.journey-details-item::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0.65em;
+    left: 0;
+
+    width: 5px;
+    height: 5px;
+
+    background-color: var(--color-accent);
+
+    border-radius: 50%;
+}
+
+
+/* ----------------------------------------------------------
+   10.10. Academic Achievements
+---------------------------------------------------------- */
+
+.academic-achievements {
+    margin-top: 24px;
+    padding: 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(56, 189, 248, 0.035),
+            transparent 70%
+        ),
+        var(--color-background);
+
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: var(--radius-medium);
+}
+
+.academic-achievements-header {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.academic-achievements-icon {
+    display: grid;
+    place-items: center;
+
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+
+    color: var(--color-accent);
+    background-color: rgba(56, 189, 248, 0.08);
+
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: var(--radius-small);
+}
+
+.academic-achievements-icon svg {
+    display: block;
+
+    width: 22px;
+    height: 22px;
+}
+
+.academic-achievements-title {
+    margin: 0;
+
+    color: var(--color-accent);
+
+    font-size: 0.95rem;
+    font-weight: 650;
+    line-height: 1.4;
+}
+
+.academic-achievements-summary {
+    margin-bottom: 16px;
+
+    color: var(--color-text-secondary);
+
+    font-size: 0.82rem;
+    line-height: 1.6;
+}
+
+.academic-achievements-list {
+    display: flex;
+    flex-direction: column;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.academic-achievement {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+    padding-block: 10px;
+
+    border-bottom: 1px solid var(--color-border);
+}
+
+.academic-achievement:last-child {
+    padding-bottom: 0;
+
+    border-bottom: none;
+}
+
+.academic-course {
+    min-width: 0;
+
+    color: var(--color-text-secondary);
+
+    font-size: 0.8rem;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.academic-grade {
+    flex-shrink: 0;
+
+    color: var(--color-accent);
+
+    font-family: var(--font-code);
+    font-size: 0.85rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ----------------------------------------------------------
+   10.11. Areas of Study and Professional Skills
+---------------------------------------------------------- */
+
+.journey-tags {
+    margin-top: 24px;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--color-border);
+}
+
+.journey-tags .skill-tags {
+    gap: 7px;
+}
+
+.journey-tags .skill-tag {
+    font-size: 0.72rem;
+}
+
+
+/* ----------------------------------------------------------
+   10.12. Hover Effects
+---------------------------------------------------------- */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .journey-card:not(.journey-card-planned):hover {
+        transform: translateY(-4px);
+
+        border-color: rgba(56, 189, 248, 0.55);
+
+        box-shadow:
+            0 12px 32px rgba(0, 0, 0, 0.18),
+            0 0 24px rgba(56, 189, 248, 0.06);
+    }
+
+    .journey-item:not(.journey-item-planned):hover
+    .journey-marker {
+        border-color: var(--color-accent);
+
+        background-color: var(--color-surface);
+
+        box-shadow:
+            0 0 20px rgba(56, 189, 248, 0.2);
+    }
+
+    .journey-card-planned:hover {
+        border-color: var(--color-muted);
+    }
+}
+
+
+/* ----------------------------------------------------------
+   10.13. Loading, Empty and Error States
+---------------------------------------------------------- */
+
+.journey-loading,
+.journey-empty,
+.journey-error {
+    width: 100%;
+    max-width: 620px;
+
+    margin: 20px auto;
+    padding: 24px;
+
+    color: var(--color-muted);
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+
+    font-size: 0.95rem;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.journey-error {
+    border-color: rgba(251, 191, 36, 0.2);
+}
+
+.journey-section noscript {
+    text-align: center;
+}
+
+
+/* ----------------------------------------------------------
+   10.14. Responsive Journey Layout
+---------------------------------------------------------- */
+
+
+/* Smaller desktop screens */
+
+@media (max-width: 1200px) {
+
+    .journey-grid {
+        gap: 32px;
+    }
+
+    .journey-card {
+        padding: 22px;
+    }
+
+    .academic-achievements {
+        padding: 16px;
+    }
+}
+
+
+/* Tablets */
+
+@media (max-width: 1024px) {
+
+    .journey-grid {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 56px;
+    }
+
+    .journey-column-header {
+        margin-bottom: 30px;
+    }
+
+    .journey-card {
+        padding: 26px;
+    }
+}
+
+
+/* Mobile devices */
+
+@media (max-width: 768px) {
+
+    .journey-grid {
+        gap: 42px;
+    }
+
+    .journey-column-header {
+        gap: 12px;
+        margin-bottom: 26px;
+    }
+
+    .journey-column-icon {
+        width: 46px;
+        height: 46px;
+    }
+
+    .journey-column-icon svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .journey-card {
+        padding: 22px;
+    }
+
+    .journey-timeline {
+        gap: 24px;
+    }
+
+    .journey-item {
+        padding-left: 48px;
+    }
+
+    .journey-marker {
+        width: 34px;
+        height: 34px;
+    }
+
+    .journey-marker svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .journey-item:not(:last-child)::after {
+        top: 21px;
+        bottom: -45px;
+        left: 16px;
+    }
+}
+
+
+/* Small mobile screens */
+
+@media (max-width: 480px) {
+
+    .journey-grid {
+        gap: 36px;
+    }
+
+    .journey-column-title {
+        font-size: 1.2rem;
+    }
+
+    .journey-item {
+        padding-left: 40px;
+    }
+
+    .journey-marker {
+        width: 30px;
+        height: 30px;
+    }
+
+    .journey-marker svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .journey-item:not(:last-child)::after {
+        top: 19px;
+        bottom: -43px;
+        left: 14px;
+    }
+
+    .journey-card {
+        padding: 16px;
+    }
+
+    .journey-metadata {
+        gap: 8px;
+        margin-bottom: 14px;
+    }
+
+    .journey-period {
+        font-size: 0.66rem;
+    }
+
+    .journey-status {
+        font-size: 0.65rem;
+    }
+
+    .journey-card-title {
+        font-size: 1.05rem;
+    }
+
+    .journey-card-subtitle {
+        font-size: 0.85rem;
+    }
+
+    .journey-description {
+        font-size: 0.84rem;
+    }
+
+    .journey-details-item {
+        font-size: 0.8rem;
+    }
+
+    .academic-achievements {
+        padding: 12px;
+    }
+
+    .academic-achievements-header {
+        gap: 8px;
+    }
+
+    .academic-achievements-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .academic-achievements-icon svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .academic-achievements-title {
+        font-size: 0.82rem;
+    }
+
+    .academic-achievements-summary {
+        font-size: 0.75rem;
+    }
+
+    .academic-achievement {
+        gap: 8px;
+    }
+
+    .academic-course {
+        font-size: 0.73rem;
+    }
+
+    .academic-grade {
+        font-size: 0.78rem;
+    }
+
+    .journey-tags .skill-tag {
+        font-size: 0.68rem;
+    }
+}
+
+
+/* ----------------------------------------------------------
+   10.15. Reduced-Motion Accessibility
+---------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .journey-card,
+    .journey-marker {
+        transition: none;
+    }
+
+    .journey-card:not(.journey-card-planned):hover {
+        transform: none;
+    }
+}
+
+
+/* ==========================================================
+   END OF EDUCATION & EXPERIENCE STYLING
 ========================================================== */

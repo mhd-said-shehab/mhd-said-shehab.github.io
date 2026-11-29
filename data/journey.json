@@ -1,0 +1,152 @@
+{
+    "education": [
+        {
+            "id": "dalhousie-university",
+            "institution": "Dalhousie University",
+            "qualification": "Bachelor of Computer Science (BCS)",
+            "location": "Halifax, Nova Scotia, Canada",
+            "period": "2027 Onward",
+            "status": "planned",
+            "statusLabel": "Future Education Goal",
+            "icon": "graduation-cap",
+            "description": "Planning to pursue a Bachelor of Computer Science through an intended 2+2 transfer pathway following the completion of my NSCC diploma, subject to admission and transfer credit approval.",
+            "highlights": [],
+            "achievements": []
+        },
+        {
+            "id": "nscc",
+            "institution": "Nova Scotia Community College",
+            "qualification": "IT Programming Diploma",
+            "location": "Nova Scotia, Canada",
+            "period": "September 2025 – May 2027 (Expected)",
+            "status": "current",
+            "statusLabel": "Currently Studying",
+            "icon": "graduation-cap",
+            "description": "Developing a strong foundation in software development, programming, databases, networking and information technology through coursework and hands-on projects.",
+            "highlights": [
+                "Software Development",
+                "Object-Oriented Programming",
+                "Web Development",
+                "Database Management",
+                "Android Development",
+                "Networking and Operating Systems",
+                "Systems Analysis and Design",
+                "Project Management"
+            ],
+            "achievements": [
+                {
+                    "title": "Introduction to Networking & Security",
+                    "grade": "100%"
+                },
+                {
+                    "title": "Website Development",
+                    "grade": "100%"
+                },
+                {
+                    "title": "Operating Systems – Linux",
+                    "grade": "100%"
+                },
+                {
+                    "title": "Programming in C",
+                    "grade": "100%"
+                },
+                {
+                    "title": "Client Side Programming",
+                    "grade": "100%"
+                }
+            ]
+        },
+        {
+            "id": "halifax-west-high-school",
+            "institution": "Halifax West High School",
+            "qualification": "High School Diploma",
+            "location": "Halifax, Nova Scotia, Canada",
+            "period": "Graduated June 2025",
+            "status": "completed",
+            "statusLabel": "Completed",
+            "icon": "graduation-cap",
+            "description": "Completed secondary education before pursuing post-secondary studies in information technology and programming.",
+            "highlights": [],
+            "achievements": []
+        }
+    ],
+    "experience": [
+        {
+            "id": "burger-factory",
+            "organization": "Burger Factory",
+            "role": "Manager & Chef",
+            "location": "Bedford, Nova Scotia, Canada",
+            "period": "June 2025 – Present",
+            "status": "current",
+            "statusLabel": "Current Employment",
+            "type": "Part-Time Employment",
+            "icon": "briefcase",
+            "description": "Managing daily restaurant operations while developing leadership, communication, decision-making and problem-solving skills in a fast-paced professional environment.",
+            "responsibilities": [
+                "Supervise a team of five employees.",
+                "Train new employees in workplace procedures and operational standards.",
+                "Manage inventory, point-of-sale systems and cash-handling procedures.",
+                "Coordinate daily operations, customer service and order management.",
+                "Resolve operational challenges and customer concerns."
+            ],
+            "skills": [
+                "Leadership",
+                "Team Management",
+                "Communication",
+                "Problem-Solving",
+                "Time Management",
+                "Decision-Making"
+            ]
+        },
+        {
+            "id": "security-camera-installation",
+            "organization": "Independent Technical Experience",
+            "role": "Security Camera Installation",
+            "location": "Halifax, Nova Scotia, Canada",
+            "period": "2026",
+            "status": "completed",
+            "statusLabel": "Completed",
+            "type": "Hands-On Technical Experience",
+            "icon": "network",
+            "description": "Gained practical experience installing and configuring a security camera system in a commercial environment.",
+            "responsibilities": [
+                "Installed and mounted eight security cameras.",
+                "Assisted with cable routing and physical connections.",
+                "Configured network connectivity and remote viewing.",
+                "Troubleshot connectivity and camera system issues."
+            ],
+            "skills": [
+                "Networking",
+                "Hardware Installation",
+                "Network Configuration",
+                "Technical Troubleshooting",
+                "Problem-Solving"
+            ]
+        },
+        {
+            "id": "youth-soccer-coaching",
+            "organization": "Dunbrack & Ignite Soccer",
+            "role": "Youth Soccer Coach",
+            "location": "Halifax, Nova Scotia, Canada",
+            "period": "2024 – 2025",
+            "status": "completed",
+            "statusLabel": "Completed",
+            "type": "Volunteer & Paid Experience",
+            "icon": "users",
+            "description": "Supported the development of young soccer players through coaching, mentoring, teamwork and structured training activities.",
+            "responsibilities": [
+                "Supported youth soccer training sessions.",
+                "Helped players develop fundamental soccer skills.",
+                "Encouraged teamwork, discipline and sportsmanship.",
+                "Communicated with players and supported their development."
+            ],
+            "skills": [
+                "Mentoring",
+                "Leadership",
+                "Teamwork",
+                "Communication",
+                "Adaptability"
+            ]
+        }
+    ]
+}
