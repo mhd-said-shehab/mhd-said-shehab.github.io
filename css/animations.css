@@ -1,0 +1,453 @@
+/* ==========================================================
+   MOHAMMED SHEHAB | PROFESSIONAL PORTFOLIO
+   Learn. Build. Solve.
+
+   Animation Stylesheet
+   ----------------------------------------------------------
+   01. Animation Settings
+   02. Keyframes
+   03. Navigation Entrance
+   04. Hero Content Entrance
+   05. Professional Portrait Entrance
+   06. Decorative Effects
+   07. Technology Strip Entrance
+   08. Responsive Animations
+   09. Reduced Motion
+========================================================== */
+
+
+/* ==========================================================
+   01. ANIMATION SETTINGS
+========================================================== */
+
+:root {
+    --animation-fast: 500ms;
+    --animation-normal: 800ms;
+    --animation-slow: 1100ms;
+
+    --animation-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* ==========================================================
+   02. KEYFRAMES
+========================================================== */
+
+/* Vertical content entrance */
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Navigation entrance */
+
+@keyframes fade-down {
+    from {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* General opacity transition */
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* Portrait entrance */
+
+@keyframes portrait-enter {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(20px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0) scale(1);
+    }
+}
+
+
+/* Decorative ring entrance */
+
+@keyframes ring-enter {
+    from {
+        opacity: 0;
+        transform: scale(0.86);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* Subtle blue illumination */
+
+@keyframes ring-glow {
+    0%,
+    100% {
+        box-shadow:
+            0 0 25px rgba(56, 189, 248, 0.30),
+            0 0 80px rgba(56, 189, 248, 0.12);
+    }
+
+    50% {
+        box-shadow:
+            0 0 35px rgba(56, 189, 248, 0.45),
+            0 0 100px rgba(56, 189, 248, 0.20);
+    }
+}
+
+
+/* ==========================================================
+   03. NAVIGATION ENTRANCE
+========================================================== */
+
+.navbar {
+    animation:
+        fade-down
+        var(--animation-normal)
+        var(--animation-ease)
+        backwards;
+}
+
+
+/* ==========================================================
+   04. HERO CONTENT ENTRANCE
+========================================================== */
+
+/* Shared animation for introduction elements. */
+
+.hero-content > * {
+    animation:
+        fade-up
+        var(--animation-normal)
+        var(--animation-ease)
+        backwards;
+}
+
+
+/* Staggered animation sequence */
+
+.availability {
+    animation-delay: 40ms;
+}
+
+.hero-greeting {
+    animation-delay: 80ms;
+}
+
+.hero-name {
+    animation-delay: 120ms;
+}
+
+.hero-role {
+    animation-delay: 160ms;
+}
+
+.hero-education {
+    animation-delay: 200ms;
+}
+
+.hero-description {
+    animation-delay: 240ms;
+}
+
+
+.hero-actions {
+    animation-delay: 320ms;
+}
+
+.social-links {
+    animation-delay: 340ms;
+}
+
+.hero-location {
+    animation-delay: 350ms;
+}
+
+
+/* ==========================================================
+   05. PROFESSIONAL PORTRAIT ENTRANCE
+========================================================== */
+
+.profile-image {
+    animation:
+        portrait-enter
+        var(--animation-slow)
+        var(--animation-ease)
+        80ms
+        backwards;
+}
+
+
+/* ==========================================================
+   06. DECORATIVE EFFECTS
+========================================================== */
+
+/* Ring entrance followed by a brief illumination effect. */
+
+.portrait-ring {
+    animation:
+        ring-enter
+        800ms
+        var(--animation-ease)
+        backwards,
+
+        ring-glow
+        3s
+        ease-in-out
+        800ms
+        1;
+}
+
+
+/* Background illumination */
+
+.portrait-glow {
+    animation:
+        fade-in
+        var(--animation-slow)
+        ease-out
+        backwards;
+}
+
+
+/* Decorative programming brackets */
+
+.code-bracket {
+    animation:
+        fade-in
+        var(--animation-normal)
+        ease-out
+        300ms
+        backwards;
+}
+
+
+/* ==========================================================
+   07. TECHNOLOGY STRIP ENTRANCE
+========================================================== */
+
+.technology-strip {
+    animation:
+        fade-in
+        var(--animation-normal)
+        ease-out
+        350ms
+        backwards;
+}
+
+
+/* ==========================================================
+   08. RESPONSIVE ANIMATIONS
+========================================================== */
+
+@media (max-width: 768px) {
+
+    :root {
+        --animation-fast: 300ms;
+        --animation-normal: 500ms;
+        --animation-slow: 700ms;
+    }
+
+    .profile-image {
+        animation-delay: 0ms;
+    }
+
+    .code-bracket {
+        animation-delay: 150ms;
+    }
+}
+
+
+/* ==========================================================
+   09. REDUCED MOTION
+
+   Disable decorative animations for visitors who prefer
+   reduced motion in their operating system settings.
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .navbar,
+    .hero-content > *,
+    .profile-image,
+    .portrait-ring,
+    .portrait-glow,
+    .code-bracket,
+    .technology-strip {
+        animation: none !important;
+    }
+}
+
+/* ==========================================================
+   10. SIGNATURE BRAND ANIMATION
+   Learn. Build. Solve.
+========================================================== */
+
+/* Disable the shared entrance animation for the tagline. */
+
+.hero-content > .hero-tagline {
+    position: relative;
+    width: fit-content;
+    padding-bottom: 10px;
+    animation: none;
+}
+
+
+/* Individual brand words */
+
+.tagline-word {
+    display: inline-block;
+    font-weight: 600;
+
+    animation:
+        tagline-reveal
+        600ms
+        var(--animation-ease)
+        backwards;
+}
+
+
+/* Learn */
+
+.tagline-word:nth-child(1) {
+    color: var(--color-text);
+    animation-delay: 450ms;
+}
+
+
+/* Build */
+
+.tagline-word:nth-child(2) {
+    color: var(--color-text-secondary);
+    animation-delay: 700ms;
+}
+
+
+/* Solve */
+
+.tagline-word:nth-child(3) {
+    color: var(--color-accent);
+    animation-delay: 950ms;
+}
+
+
+/* Individual word entrance */
+
+@keyframes tagline-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+        filter: blur(3px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+
+/* Illuminated signature underline */
+
+.hero-tagline::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--color-accent),
+        transparent
+    );
+
+    animation:
+        tagline-line
+        600ms
+        var(--animation-ease)
+        1400ms
+        backwards;
+}
+
+
+@keyframes tagline-line {
+    from {
+        opacity: 0;
+        transform: scaleX(0);
+    }
+
+    to {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+}
+
+
+/* Responsive tagline alignment */
+
+@media (max-width: 768px) {
+
+    .hero-content > .hero-tagline {
+        margin-inline: auto;
+    }
+
+    .tagline-word:nth-child(1) {
+        animation-delay: 250ms;
+    }
+
+    .tagline-word:nth-child(2) {
+        animation-delay: 450ms;
+    }
+
+    .tagline-word:nth-child(3) {
+        animation-delay: 650ms;
+    }
+
+    .hero-tagline::after {
+        animation-delay: 1100ms;
+    }
+}
+
+
+/* Signature animation accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tagline-word,
+    .hero-tagline::after {
+        animation: none !important;
+    }
+}
