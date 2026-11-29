@@ -1,0 +1,81 @@
+{
+    "projects": [
+        {
+            "id": "expense-tracker",
+            "title": "ExpenseTracker",
+            "category": "Android Development",
+            "type": "Academic Project",
+            "description": "An Android application designed to help users manage personal expenses, organize financial records and convert currencies.",
+            "technologies": [
+                "Kotlin",
+                "Jetpack Compose",
+                "Room",
+                "Retrofit",
+                "REST API"
+            ],
+            "features": [
+                "Expense management",
+                "Local database storage",
+                "Create, read, update and delete operations",
+                "Currency conversion using an external API"
+            ],
+            "status": "In Development",
+            "featured": true,
+            "image": null,
+            "imageAlt": "ExpenseTracker Android application",
+            "repositoryUrl": null,
+            "demoUrl": null
+        },
+        {
+            "id": "football-hub",
+            "title": "FootballHub",
+            "category": "Android Development",
+            "type": "Personal Project",
+            "description": "An Android application for exploring La Liga football match information using an external API and a modern mobile interface.",
+            "technologies": [
+                "Kotlin",
+                "Jetpack Compose",
+                "Retrofit",
+                "Gson",
+                "ViewModel"
+            ],
+            "features": [
+                "Football match information",
+                "External API integration",
+                "Loading and error states",
+                "Retry functionality"
+            ],
+            "status": "Publication Pending",
+            "featured": true,
+            "image": null,
+            "imageAlt": "FootballHub Android application",
+            "repositoryUrl": null,
+            "demoUrl": null
+        },
+        {
+            "id": "soccer-quiz-java",
+            "title": "Soccer Quiz",
+            "category": "Software Development",
+            "type": "Academic Project",
+            "description": "A Java console-based football quiz application demonstrating object-oriented programming, timed questions and score management.",
+            "technologies": [
+                "Java",
+                "OOP",
+                "Interfaces",
+                "Multithreading"
+            ],
+            "features": [
+                "Interactive console quiz",
+                "Timed questions",
+                "Score calculation",
+                "Object-oriented program structure"
+            ],
+            "status": "Publication Pending",
+            "featured": true,
+            "image": null,
+            "imageAlt": "Java Soccer Quiz console application",
+            "repositoryUrl": null,
+            "demoUrl": null
+        }
+    ]
+}

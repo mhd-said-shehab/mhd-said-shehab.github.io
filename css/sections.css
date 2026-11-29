@@ -11,6 +11,7 @@
    05. Technical Focus Timeline
    06. Responsive Layouts
    07. Reduced Motion
+   08. Featured Projects
 ========================================================== */
 
 
@@ -449,6 +450,714 @@
         transition: none;
     }
 
+}
+
+/* ==========================================================
+   08. FEATURED PROJECTS
+   JSON-driven alternating project showcase
+========================================================== */
+
+
+/* ----------------------------------------------------------
+   08.1. Section Layout
+---------------------------------------------------------- */
+
+.projects-section {
+    position: relative;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(56, 189, 248, 0.035),
+            transparent 50%
+        ),
+        var(--color-background);
+
+    border-top: 1px solid var(--color-border);
+}
+
+
+/* Shared section heading */
+
+.section-heading {
+    max-width: 760px;
+    margin-inline: auto;
+    margin-bottom: 60px;
+
+    text-align: center;
+}
+
+.section-description {
+    max-width: 620px;
+
+    margin-top: 20px;
+    margin-inline: auto;
+
+    color: var(--color-muted);
+    font-size: 0.98rem;
+    line-height: 1.85;
+}
+
+
+/* Vertical decorative line inspired by the design reference */
+
+.projects-heading .section-line {
+    width: 2px;
+    height: 48px;
+
+    margin-top: 28px;
+    margin-bottom: 0;
+    margin-inline: auto;
+
+    background: linear-gradient(
+        to bottom,
+        var(--color-accent),
+        transparent
+    );
+}
+
+
+/* ----------------------------------------------------------
+   08.2. Project Showcase Layout
+---------------------------------------------------------- */
+
+.projects-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 72px;
+}
+
+
+/* Individual project */
+
+.project-showcase {
+    position: relative;
+
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr) minmax(0, 1fr);
+
+    grid-template-areas: "content visual";
+
+    align-items: center;
+    gap: clamp(32px, 6vw, 80px);
+
+    padding-block: 20px 60px;
+
+    border-bottom: 1px solid var(--color-border);
+}
+
+
+/* Alternate image and content placement */
+
+.project-showcase.project-reversed {
+    grid-template-areas: "visual content";
+}
+
+.project-content {
+    grid-area: content;
+    min-width: 0;
+}
+
+.project-visual {
+    grid-area: visual;
+    min-width: 0;
+}
+
+
+/* ----------------------------------------------------------
+   08.3. Project Metadata
+---------------------------------------------------------- */
+
+.project-metadata {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px 16px;
+    margin-bottom: 18px;
+}
+
+.project-category {
+    color: var(--color-accent);
+
+    font-family: var(--font-code);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+
+/* Academic or personal project label */
+
+.project-type {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 4px 10px;
+
+    color: var(--color-muted);
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+
+    font-size: 0.7rem;
+    font-weight: 500;
+}
+
+
+/* ----------------------------------------------------------
+   08.4. Project Typography
+---------------------------------------------------------- */
+
+.project-title {
+    margin-bottom: 18px;
+
+    color: var(--color-text);
+
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -1px;
+
+    overflow-wrap: anywhere;
+}
+
+.project-description {
+    margin-bottom: 24px;
+
+    color: var(--color-muted);
+
+    font-size: 0.98rem;
+    line-height: 1.85;
+}
+
+
+/* ----------------------------------------------------------
+   08.5. Technology Labels
+---------------------------------------------------------- */
+
+.project-technologies {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px;
+    margin-bottom: 28px;
+}
+
+.project-technology {
+    padding: 6px 12px;
+
+    color: var(--color-accent);
+    background-color: rgba(56, 189, 248, 0.06);
+
+    border: 1px solid rgba(56, 189, 248, 0.16);
+    border-radius: var(--radius-small);
+
+    font-family: var(--font-code);
+    font-size: 0.75rem;
+    font-weight: 500;
+
+    overflow-wrap: anywhere;
+
+    transition:
+        background-color var(--transition),
+        border-color var(--transition);
+}
+
+
+/* ----------------------------------------------------------
+   08.6. Project Features
+---------------------------------------------------------- */
+
+.project-features {
+    margin-bottom: 24px;
+}
+
+.project-features-heading {
+    margin: 0 0 14px;
+
+    color: var(--color-text-secondary);
+
+    font-size: 0.9rem;
+    font-weight: 650;
+}
+
+.project-feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.project-feature {
+    position: relative;
+
+    padding-left: 20px;
+
+    color: var(--color-muted);
+
+    font-size: 0.88rem;
+    line-height: 1.65;
+}
+
+
+/* Decorative feature bullet */
+
+.project-feature::before {
+    content: "";
+
+    position: absolute;
+    top: 0.65em;
+    left: 0;
+
+    width: 6px;
+    height: 6px;
+
+    background-color: var(--color-accent);
+    border-radius: 50%;
+}
+
+
+/* ----------------------------------------------------------
+   08.7. Project Status
+---------------------------------------------------------- */
+
+.project-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 7px 12px;
+    margin-top: 4px;
+
+    color: #FBBF24;
+    background-color: rgba(251, 191, 36, 0.06);
+
+    border: 1px solid rgba(251, 191, 36, 0.18);
+    border-radius: 30px;
+
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.project-status-dot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+
+    background-color: #FBBF24;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 8px rgba(251, 191, 36, 0.3);
+}
+
+
+/* ----------------------------------------------------------
+   08.8. Project Actions
+---------------------------------------------------------- */
+
+.project-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    margin-top: 26px;
+}
+
+.project-actions .btn {
+    min-height: 44px;
+
+    padding: 10px 20px;
+    font-size: 0.85rem;
+}
+
+
+/* ----------------------------------------------------------
+   08.9. Project Visuals
+---------------------------------------------------------- */
+
+.project-visual {
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    width: 100%;
+    min-height: 320px;
+
+    padding: 24px;
+
+    background:
+        radial-gradient(
+            circle at 50% 50%,
+            rgba(56, 189, 248, 0.08),
+            transparent 70%
+        ),
+        var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+
+/* Actual project screenshots */
+
+.project-image {
+    display: block;
+
+    width: 100%;
+    max-height: 480px;
+
+    object-fit: contain;
+    border-radius: var(--radius-medium);
+
+    transition: transform var(--transition);
+}
+
+
+/* ----------------------------------------------------------
+   08.10. Temporary Screenshot Placeholder
+
+   Displayed only when an actual project screenshot
+   is unavailable or cannot be loaded.
+---------------------------------------------------------- */
+
+.project-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 260px;
+
+    padding: 24px 16px;
+    text-align: center;
+}
+
+
+/* Decorative programming symbol */
+
+.project-placeholder-symbol {
+    display: grid;
+    place-items: center;
+
+    width: 88px;
+    height: 88px;
+
+    margin-bottom: 24px;
+
+    color: var(--color-accent);
+    background-color: rgba(56, 189, 248, 0.07);
+
+    border: 1px solid rgba(56, 189, 248, 0.18);
+    border-radius: 20px;
+
+    font-family: var(--font-code);
+    font-size: 2rem;
+    font-weight: 600;
+
+    box-shadow:
+        0 0 35px rgba(56, 189, 248, 0.06);
+}
+
+.project-placeholder-title {
+    margin-bottom: 8px;
+
+    color: var(--color-text-secondary);
+
+    font-size: 1.15rem;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.project-placeholder-message {
+    color: var(--color-muted);
+
+    font-family: var(--font-code);
+    font-size: 0.75rem;
+}
+
+
+/* ----------------------------------------------------------
+   08.11. Hover Effects
+---------------------------------------------------------- */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .project-visual:hover {
+        border-color: rgba(56, 189, 248, 0.35);
+
+        box-shadow:
+            0 10px 40px rgba(0, 0, 0, 0.18),
+            0 0 25px rgba(56, 189, 248, 0.06);
+    }
+
+    .project-visual:hover .project-image {
+        transform: scale(1.025);
+    }
+
+    .project-technology:hover {
+        background-color: rgba(56, 189, 248, 0.12);
+        border-color: var(--color-accent);
+    }
+}
+
+
+/* ----------------------------------------------------------
+   08.12. Loading, Empty and Error States
+---------------------------------------------------------- */
+
+.projects-loading,
+.projects-empty,
+.projects-error {
+    max-width: 620px;
+
+    margin: 20px auto;
+    padding: 24px;
+
+    color: var(--color-muted);
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+
+    font-size: 0.95rem;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.projects-error {
+    border-color: rgba(251, 191, 36, 0.2);
+}
+
+.projects-list > .btn,
+.projects-section noscript > .btn {
+    align-self: center;
+    width: fit-content;
+    margin-inline: auto;
+}
+
+.projects-section noscript {
+    text-align: center;
+}
+
+
+/* ----------------------------------------------------------
+   08.13. Projects Footer
+---------------------------------------------------------- */
+
+.projects-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 20px;
+
+    margin-top: 48px;
+    padding-top: 12px;
+
+    text-align: center;
+}
+
+.projects-footer p {
+    max-width: 560px;
+
+    color: var(--color-muted);
+
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+
+/* ----------------------------------------------------------
+   08.14. Responsive Project Layouts
+---------------------------------------------------------- */
+
+
+/* Tablets and smaller laptops */
+
+@media (max-width: 1024px) {
+
+    .projects-list {
+        gap: 52px;
+    }
+
+    .project-showcase {
+        gap: 36px;
+        padding-bottom: 48px;
+    }
+
+    .project-visual {
+        min-height: 280px;
+        padding: 18px;
+    }
+
+    .project-placeholder {
+        min-height: 240px;
+    }
+}
+
+
+/* Tablets and mobile devices */
+
+@media (max-width: 768px) {
+
+    .section-heading {
+        margin-bottom: 40px;
+    }
+
+    .projects-list {
+        gap: 38px;
+    }
+
+    .project-showcase,
+    .project-showcase.project-reversed {
+        grid-template-columns: minmax(0, 1fr);
+
+        grid-template-areas:
+            "content"
+            "visual";
+
+        gap: 28px;
+
+        padding-block: 12px 40px;
+    }
+
+    .project-title {
+        font-size: 2rem;
+    }
+
+    .project-visual {
+        min-height: 280px;
+        padding: 20px;
+    }
+
+    .project-image {
+        max-height: 400px;
+    }
+
+    .projects-footer {
+        margin-top: 36px;
+    }
+}
+
+
+/* Mobile phones */
+
+@media (max-width: 480px) {
+
+    .section-description {
+        font-size: 0.9rem;
+    }
+
+    .projects-list {
+        gap: 30px;
+    }
+
+    .project-showcase,
+    .project-showcase.project-reversed {
+        gap: 24px;
+    }
+
+    .project-metadata {
+        gap: 8px;
+        margin-bottom: 14px;
+    }
+
+    .project-category {
+        font-size: 0.65rem;
+    }
+
+    .project-type {
+        font-size: 0.65rem;
+    }
+
+    .project-title {
+        font-size: 1.8rem;
+        margin-bottom: 14px;
+    }
+
+    .project-description {
+        font-size: 0.9rem;
+    }
+
+    .project-technologies {
+        gap: 6px;
+    }
+
+    .project-technology {
+        padding: 5px 9px;
+        font-size: 0.7rem;
+    }
+
+    .project-feature {
+        font-size: 0.82rem;
+    }
+
+    .project-visual {
+        min-height: 230px;
+        padding: 14px;
+    }
+
+    .project-placeholder {
+        min-height: 200px;
+    }
+
+    .project-placeholder-symbol {
+        width: 68px;
+        height: 68px;
+
+        font-size: 1.6rem;
+        border-radius: 16px;
+    }
+
+    .project-placeholder-title {
+        font-size: 1rem;
+    }
+
+    .project-image {
+        max-height: 340px;
+    }
+
+    .project-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .projects-footer .btn {
+        width: 100%;
+    }
+}
+
+
+/* ----------------------------------------------------------
+   08.15. Reduced-Motion Accessibility
+---------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .project-visual,
+    .project-image,
+    .project-technology {
+        transition: none;
+    }
+
+    .project-visual:hover .project-image {
+        transform: none;
+    }
 }
 
 /* ==========================================================
