@@ -577,3 +577,267 @@
         transition: none;
     }
 }
+
+/* ==========================================================
+   SCROLL-TRIGGERED ANIMATION SYSTEM
+   About, Projects and Portfolio Sections
+========================================================== */
+
+
+/* ----------------------------------------------------------
+   01. Animation Configuration
+---------------------------------------------------------- */
+
+.scroll-reveal {
+    --reveal-x: 0px;
+    --reveal-y: 24px;
+    --reveal-delay: 0ms;
+    --reveal-duration: 750ms;
+    --reveal-easing: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* ----------------------------------------------------------
+   02. Animation Directions
+---------------------------------------------------------- */
+
+
+/* Reveal from the left */
+
+.scroll-reveal[data-reveal-direction="left"] {
+    --reveal-x: -24px;
+    --reveal-y: 0px;
+}
+
+
+/* Reveal from the right */
+
+.scroll-reveal[data-reveal-direction="right"] {
+    --reveal-x: 24px;
+    --reveal-y: 0px;
+}
+
+
+/* Reveal upward */
+
+.scroll-reveal[data-reveal-direction="up"] {
+    --reveal-x: 0px;
+    --reveal-y: 24px;
+}
+
+
+/* Simple fade */
+
+.scroll-reveal[data-reveal-direction="fade"] {
+    --reveal-x: 0px;
+    --reveal-y: 0px;
+}
+
+
+/* ----------------------------------------------------------
+   03. Initial Animation State
+
+   Only elements registered by JavaScript are hidden.
+   Normal content remains visible without the observer.
+---------------------------------------------------------- */
+
+.scroll-reveal:not(.is-revealed) {
+    opacity: 0;
+
+    transform: translate3d(
+        var(--reveal-x),
+        var(--reveal-y),
+        0
+    );
+}
+
+
+/* ----------------------------------------------------------
+   04. Revealed State
+---------------------------------------------------------- */
+
+.scroll-reveal.is-revealed {
+    animation-name: portfolioScrollReveal;
+    animation-duration: var(--reveal-duration);
+    animation-timing-function: var(--reveal-easing);
+    animation-delay: var(--reveal-delay);
+    animation-fill-mode: backwards;
+    animation-iteration-count: 1;
+}
+
+
+/* Scroll reveal keyframes */
+
+@keyframes portfolioScrollReveal {
+
+    from {
+        opacity: 0;
+
+        transform: translate3d(
+            var(--reveal-x),
+            var(--reveal-y),
+            0
+        );
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+
+/* ----------------------------------------------------------
+   05. About Me Timeline Animation
+---------------------------------------------------------- */
+
+
+/* Initial state of the vertical timeline */
+
+.scroll-timeline:not(.is-revealed)::before {
+    transform: scaleY(0);
+    transform-origin: top center;
+}
+
+
+/* Illuminate the timeline from top to bottom */
+
+.scroll-timeline.is-revealed::before {
+    transform-origin: top center;
+
+    animation:
+        portfolioTimelineReveal
+        1100ms
+        cubic-bezier(0.22, 1, 0.36, 1)
+        backwards;
+}
+
+
+@keyframes portfolioTimelineReveal {
+
+    from {
+        opacity: 0;
+        transform: scaleY(0);
+    }
+
+    to {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+}
+
+
+/* ----------------------------------------------------------
+   06. Section-Specific Animation Timing
+---------------------------------------------------------- */
+
+.about-content > .scroll-reveal {
+    --reveal-duration: 800ms;
+}
+
+.focus-item.scroll-reveal {
+    --reveal-duration: 650ms;
+}
+
+.stat-item.scroll-reveal {
+    --reveal-duration: 600ms;
+}
+
+.project-content.scroll-reveal,
+.project-visual.scroll-reveal {
+    --reveal-duration: 800ms;
+}
+
+.section-heading.scroll-reveal {
+    --reveal-duration: 700ms;
+}
+
+.projects-footer.scroll-reveal {
+    --reveal-duration: 600ms;
+}
+
+
+/* ----------------------------------------------------------
+   07. Keyboard Accessibility
+---------------------------------------------------------- */
+
+.scroll-reveal:focus-within {
+    opacity: 1;
+    transform: none;
+    animation: none;
+}
+
+
+/* ----------------------------------------------------------
+   08. Responsive Animation Behavior
+
+   Vertical motion prevents horizontal overflow
+   and feels more natural on mobile devices.
+---------------------------------------------------------- */
+
+@media (max-width: 768px) {
+
+    .scroll-reveal[data-reveal-direction="left"],
+    .scroll-reveal[data-reveal-direction="right"] {
+        --reveal-x: 0px;
+        --reveal-y: 18px;
+    }
+
+    .scroll-reveal {
+        --reveal-y: 18px;
+    }
+
+    .about-content > .scroll-reveal,
+    .focus-item.scroll-reveal,
+    .project-content.scroll-reveal,
+    .project-visual.scroll-reveal,
+    .section-heading.scroll-reveal {
+        --reveal-duration: 550ms;
+    }
+
+    .scroll-timeline.is-revealed::before {
+        animation-duration: 800ms;
+    }
+}
+
+
+/* Small mobile screens */
+
+@media (max-width: 480px) {
+
+    .scroll-reveal[data-reveal-direction] {
+        --reveal-x: 0px;
+        --reveal-y: 14px;
+    }
+}
+
+
+/* ----------------------------------------------------------
+   09. Reduced-Motion Accessibility
+---------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .scroll-reveal,
+    .scroll-reveal.is-revealed,
+    .scroll-reveal:not(.is-revealed) {
+        opacity: 1;
+        transform: none;
+        animation: none;
+        transition: none;
+    }
+
+    .scroll-timeline::before,
+    .scroll-timeline.is-revealed::before,
+    .scroll-timeline:not(.is-revealed)::before {
+        opacity: 1;
+        transform: none;
+        animation: none;
+    }
+}
+
+
+/* ==========================================================
+   END OF SCROLL-TRIGGERED ANIMATION SYSTEM
+========================================================== */

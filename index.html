@@ -23,6 +23,9 @@
     <!-- JavaScript -->
     <script src="js/script.js" defer></script>
     <script src="js/role-animation.js" defer></script>
+    <script src="js/data-loader.js" defer></script>
+    <script src="js/scroll-animations.js" defer></script>
+    
 </head>
 
 <body>
@@ -66,6 +69,10 @@
 
                 <li>
                     <a href="#about">About</a>
+                </li>
+
+                <li>
+                    <a href="#projects">Projects</a>
                 </li>
 
                 <li>
@@ -183,11 +190,7 @@
                     <!-- Primary actions -->
                     <div class="hero-actions">
 
-                        <a
-                            href="https://github.com/mhd-said-shehab?tab=repositories"
-                            class="btn btn-primary"
-                            target="_blank"
-                            rel="noopener noreferrer">
+                        <a href="#projects" class="btn btn-primary">
                             Explore My Work
                         </a>
 
@@ -416,7 +419,7 @@
 
                     <p class="about-description">
                         I'm currently expanding my knowledge of Android
-                        development with Kotlin, C++ and C#/.NET.
+                        development with Kotlin, as well as C++ and C#/.NET.
                         I enjoy turning ideas into working applications
                         and learning through hands-on projects.
                     </p>
@@ -632,9 +635,99 @@
         </section>
 
         <!-- ========================================
+             05. FEATURED PROJECTS
+             JSON-driven project showcase
+        ========================================= -->
+        <section
+            id="projects"
+            class="projects-section portfolio-section"
+            aria-labelledby="projects-title">
+
+            <div class="container">
+
+                <!-- Section introduction -->
+                <div class="section-heading projects-heading">
+
+                    <p class="section-eyebrow">
+                        FROM KNOWLEDGE TO APPLICATION
+                    </p>
+
+                    <h2 class="section-title" id="projects-title">
+                        Featured Projects<span>.</span>
+                    </h2>
+
+                    <p class="section-description">
+                        A selection of my academic and personal
+                        programming projects, reflecting my technical
+                        development and practical learning.
+                    </p>
+
+                    <div class="section-line" aria-hidden="true"></div>
+
+                </div>
+
+                <!-- Project loading status -->
+                <p
+                    id="projects-status"
+                    class="projects-loading"
+                    role="status"
+                    hidden>
+                    Loading projects...
+                </p>
+
+                <!--
+                    Project articles are generated dynamically
+                    by js/data-loader.js using data/projects.json.
+                -->
+                <div
+                    id="projects-list"
+                    class="projects-list"
+                    aria-busy="false">
+                </div>
+
+                <!-- Fallback when JavaScript is disabled -->
+                <noscript>
+
+                    <p class="projects-error">
+                        JavaScript is required to display the project
+                        showcase. You can also explore my GitHub profile.
+                    </p>
+
+                    <a
+                        href="https://github.com/mhd-said-shehab"
+                        class="btn btn-outline"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Visit GitHub
+                    </a>
+
+                </noscript>
+
+                <!-- Additional work -->
+                <div class="projects-footer">
+
+                    <p>
+                        My portfolio continues to grow as I develop
+                        new skills and complete new projects.
+                    </p>
+
+                    <a
+                        href="https://github.com/mhd-said-shehab?tab=repositories"
+                        class="btn btn-outline"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Explore My GitHub
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ========================================
              FUTURE PORTFOLIO SECTIONS
 
-             Featured Projects
              Technical Skills
              Education
              Professional Experience
@@ -645,7 +738,7 @@
         ========================================= -->
 
         <!-- ========================================
-             05. CONTACT SECTION
+             06. CONTACT SECTION
         ========================================= -->
         <section id="contact" class="contact-section">
 
@@ -669,7 +762,7 @@
     </main>
 
     <!-- ========================================
-         06. FOOTER
+         07. FOOTER
     ========================================= -->
     <footer class="site-footer">
 
