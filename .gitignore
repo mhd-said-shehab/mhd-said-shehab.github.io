@@ -1,0 +1,39 @@
+# ========================================
+# Professional Portfolio - Git Ignore
+# ========================================
+
+# Editor and IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Private documents
+private/
+assets/documents/private/
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+
+# Testing and coverage reports
+coverage/
+test-results/
+playwright-report/
