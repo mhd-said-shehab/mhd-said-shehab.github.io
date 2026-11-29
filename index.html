@@ -25,7 +25,7 @@
     <script src="js/role-animation.js" defer></script>
     <script src="js/data-loader.js" defer></script>
     <script src="js/scroll-animations.js" defer></script>
-    
+
 </head>
 
 <body>
@@ -73,6 +73,10 @@
 
                 <li>
                     <a href="#projects">Projects</a>
+                </li>
+
+                <li>
+                    <a href="#skills">Skills</a>
                 </li>
 
                 <li>
@@ -726,9 +730,81 @@
         </section>
 
         <!-- ========================================
+             06. TECHNICAL SKILLS
+             JSON-driven skills and learning showcase
+        ========================================= -->
+        <section
+            id="skills"
+            class="skills-section portfolio-section"
+            aria-labelledby="skills-title">
+
+            <div class="container">
+
+                <!-- Section introduction -->
+                <div class="section-heading skills-heading">
+
+                    <p class="section-eyebrow">
+                        MY TECHNICAL TOOLKIT
+                    </p>
+
+                    <h2 class="section-title" id="skills-title">
+                        Technical Skills<span>.</span>
+                    </h2>
+
+                    <p class="section-description">
+                        A growing foundation in programming,
+                        software development, databases and
+                        information technology, supported by
+                        coursework and hands-on projects.
+                    </p>
+
+                    <div class="section-line" aria-hidden="true"></div>
+
+                </div>
+
+                <!-- Technical skills loading status -->
+                <p
+                    id="skills-status"
+                    class="skills-loading"
+                    role="status"
+                    hidden>
+                    Loading technical skills...
+                </p>
+
+                <!--
+                    Technical skill cards and learning groups
+                    are generated dynamically by js/data-loader.js
+                    using data/skills.json.
+                -->
+                <div
+                    id="skills-content"
+                    class="skills-content"
+                    aria-busy="false">
+                </div>
+
+                <!-- Fallback when JavaScript is disabled -->
+                <noscript>
+
+                    <p class="skills-error">
+                        JavaScript is required to display the
+                        complete technical skills section.
+                        You can learn more about my technical
+                        background in the About Me section.
+                    </p>
+
+                    <a href="#about" class="btn btn-outline">
+                        About Me
+                    </a>
+
+                </noscript>
+
+            </div>
+
+        </section>
+
+        <!-- ========================================
              FUTURE PORTFOLIO SECTIONS
 
-             Technical Skills
              Education
              Professional Experience
              Certificates
@@ -738,7 +814,7 @@
         ========================================= -->
 
         <!-- ========================================
-             06. CONTACT SECTION
+             07. CONTACT SECTION
         ========================================= -->
         <section id="contact" class="contact-section">
 
@@ -762,7 +838,7 @@
     </main>
 
     <!-- ========================================
-         07. FOOTER
+         08. FOOTER
     ========================================= -->
     <footer class="site-footer">
 

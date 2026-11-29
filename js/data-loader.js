@@ -8,8 +8,11 @@
    02. Utility Functions
    03. Project Component Creation
    04. Project Rendering
-   05. Asynchronous Data Loading
-   06. Initialization
+   05. Asynchronous Project Data Loading
+   06. Technical Skills Components
+   07. Technical Skills Rendering
+   08. Asynchronous Skills Data Loading
+   09. Initialization
 ========================================================== */
 
 "use strict";
@@ -20,7 +23,8 @@
 ========================================================== */
 
 const portfolioDataConfig = {
-    projectsPath: "data/projects.json"
+    projectsPath: "data/projects.json",
+    skillsPath: "data/skills.json"
 };
 
 
@@ -30,7 +34,6 @@ const portfolioDataConfig = {
 
 /**
  * Create an HTML element with an optional class and text.
- *
  * Using textContent prevents JSON values from being
  * interpreted as executable HTML.
  */
@@ -66,14 +69,14 @@ function getSafeExternalUrl(value) {
 
         const url = new URL(value);
 
-        if (url.protocol === "https:" ||
-            url.protocol === "http:") {
-
+        if (
+            url.protocol === "https:" ||
+            url.protocol === "http:"
+        ) {
             return url.href;
         }
 
     } catch {
-
         return null;
     }
 
@@ -106,7 +109,9 @@ function isValidProject(project) {
 ========================================================== */
 
 
-/* Project category and type */
+/* ----------------------------------------------------------
+   03.1. Project Metadata
+---------------------------------------------------------- */
 
 function createProjectMetadata(project, index) {
 
@@ -135,7 +140,9 @@ function createProjectMetadata(project, index) {
 }
 
 
-/* Technology labels */
+/* ----------------------------------------------------------
+   03.2. Technology Labels
+---------------------------------------------------------- */
 
 function createProjectTechnologies(technologies) {
 
@@ -163,7 +170,9 @@ function createProjectTechnologies(technologies) {
 }
 
 
-/* Project feature list */
+/* ----------------------------------------------------------
+   03.3. Project Features
+---------------------------------------------------------- */
 
 function createProjectFeatures(features) {
 
@@ -204,7 +213,9 @@ function createProjectFeatures(features) {
 }
 
 
-/* Project status */
+/* ----------------------------------------------------------
+   03.4. Project Status
+---------------------------------------------------------- */
 
 function createProjectStatus(status) {
 
@@ -232,7 +243,9 @@ function createProjectStatus(status) {
 }
 
 
-/* Repository and demonstration links */
+/* ----------------------------------------------------------
+   03.5. Repository and Demonstration Links
+---------------------------------------------------------- */
 
 function createProjectActions(project) {
 
@@ -283,7 +296,9 @@ function createProjectActions(project) {
 }
 
 
-/* Project screenshot placeholder */
+/* ----------------------------------------------------------
+   03.6. Project Screenshot Placeholder
+---------------------------------------------------------- */
 
 function createProjectPlaceholder(project) {
 
@@ -318,7 +333,9 @@ function createProjectPlaceholder(project) {
 }
 
 
-/* Project screenshot or temporary placeholder */
+/* ----------------------------------------------------------
+   03.7. Project Visual
+---------------------------------------------------------- */
 
 function createProjectVisual(project) {
 
@@ -327,8 +344,10 @@ function createProjectVisual(project) {
         "project-visual"
     );
 
-    if (typeof project.image === "string" &&
-        project.image.trim()) {
+    if (
+        typeof project.image === "string" &&
+        project.image.trim()
+    ) {
 
         const image = createPortfolioElement(
             "img",
@@ -341,6 +360,7 @@ function createProjectVisual(project) {
         image.decoding = "async";
 
         // Display a fallback if the screenshot cannot load.
+
         image.addEventListener("error", () => {
 
             visual.replaceChildren(
@@ -362,7 +382,9 @@ function createProjectVisual(project) {
 }
 
 
-/* Complete project article */
+/* ----------------------------------------------------------
+   03.8. Complete Project Article
+---------------------------------------------------------- */
 
 function createProjectArticle(project, index) {
 
@@ -374,6 +396,7 @@ function createProjectArticle(project, index) {
     article.id = `project-${project.id}`;
 
     // Alternate the visual layout on larger screens.
+
     if (index % 2 !== 0) {
         article.classList.add("project-reversed");
     }
@@ -433,6 +456,7 @@ function createProjectArticle(project, index) {
     );
 
     // Do not display an empty action container.
+
     if (actions.children.length > 0) {
         content.appendChild(actions);
     }
@@ -491,7 +515,7 @@ function renderFeaturedProjects(projects, container) {
 
 
 /* ==========================================================
-   05. ASYNCHRONOUS DATA LOADING
+   05. ASYNCHRONOUS PROJECT DATA LOADING
 ========================================================== */
 
 async function loadFeaturedProjects() {
@@ -505,6 +529,7 @@ async function loadFeaturedProjects() {
     );
 
     // Stop safely if the project section is not present.
+
     if (!container) {
         return;
     }
@@ -520,6 +545,7 @@ async function loadFeaturedProjects() {
     try {
 
         // JSON files must be served through HTTP or HTTPS.
+
         if (window.location.protocol === "file:") {
 
             throw new Error(
@@ -593,20 +619,568 @@ async function loadFeaturedProjects() {
 
     } finally {
 
-        container.setAttribute("aria-busy", "false");
+        container.setAttribute(
+            "aria-busy",
+            "false"
+        );
     }
 }
 
 
 /* ==========================================================
-   06. INITIALIZATION
+   06. TECHNICAL SKILLS COMPONENTS
+========================================================== */
+
+
+/* ----------------------------------------------------------
+   06.1. Custom SVG Icon Library
+
+   Fixed SVG definitions avoid external icon dependencies.
+---------------------------------------------------------- */
+
+const portfolioSkillIcons = new Map([
+
+    ["code", [
+        "m8 6-6 6 6 6",
+        "m16 6 6 6-6 6",
+        "m14 3-4 18"
+    ]],
+
+    ["globe", [
+        "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z",
+        "M2 12h20",
+        "M12 2a15 15 0 0 1 0 20",
+        "M12 2a15 15 0 0 0 0 20"
+    ]],
+
+    ["database", [
+        "M21 5c0 1.7-4 3-9 3S3 6.7 3 5s4-3 9-3 9 1.3 9 3Z",
+        "M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5",
+        "M3 12c0 1.7 4 3 9 3s9-1.3 9-3"
+    ]],
+
+    ["network", [
+        "M9 2h6v6H9z",
+        "M2 16h6v6H2z",
+        "M16 16h6v6h-6z",
+        "M12 8v4",
+        "M5 16v-4h14v4"
+    ]],
+
+    ["terminal", [
+        "M3 4h18v16H3z",
+        "m7 9 4 3-4 3",
+        "M13 15h4"
+    ]],
+
+    ["workflow", [
+        "M3 3h6v6H3z",
+        "M15 15h6v6h-6z",
+        "M6 9v9h9",
+        "m12 15 3 3-3 3"
+    ]],
+
+    ["smartphone", [
+        "M6 5a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z",
+        "M10 5h4",
+        "M11 19h2"
+    ]],
+
+    ["monitor", [
+        "M2 3h20v14H2z",
+        "M12 17v4",
+        "M8 21h8"
+    ]],
+
+    ["git-branch", [
+        "M6 6v12",
+        "M18 6a9 9 0 0 1-9 9H6",
+        "M9 4a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z",
+        "M9 20a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z",
+        "M21 4a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+    ]],
+
+    ["book-open", [
+        "M12 5v16",
+        "M12 5C9 2 5 2 2 3v16c3-1 7-1 10 2",
+        "M12 5c3-3 7-3 10-2v16c-3-1-7-1-10 2"
+    ]]
+
+]);
+
+
+/* ----------------------------------------------------------
+   06.2. SVG Icon Creation
+---------------------------------------------------------- */
+
+function createSkillIcon(iconName) {
+
+    const svgNamespace = "http://www.w3.org/2000/svg";
+
+    const svg = document.createElementNS(
+        svgNamespace,
+        "svg"
+    );
+
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "1.6");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+
+    const paths =
+        portfolioSkillIcons.get(iconName) ||
+        portfolioSkillIcons.get("code");
+
+    paths.forEach(pathData => {
+
+        const path = document.createElementNS(
+            svgNamespace,
+            "path"
+        );
+
+        path.setAttribute("d", pathData);
+
+        svg.appendChild(path);
+    });
+
+    return svg;
+}
+
+
+/* ----------------------------------------------------------
+   06.3. Skills Data Validation
+---------------------------------------------------------- */
+
+function isValidSkillCategory(category) {
+
+    return (
+        category !== null &&
+        typeof category === "object" &&
+        typeof category.id === "string" &&
+        category.id.trim() !== "" &&
+        typeof category.title === "string" &&
+        category.title.trim() !== "" &&
+        Array.isArray(category.skills) &&
+        category.skills.length > 0 &&
+        category.skills.every(skill =>
+            typeof skill === "string" &&
+            skill.trim() !== ""
+        )
+    );
+}
+
+
+/* ----------------------------------------------------------
+   06.4. Technology Labels
+---------------------------------------------------------- */
+
+function createSkillTags(skills) {
+
+    const list = createPortfolioElement(
+        "ul",
+        "skill-tags"
+    );
+
+    skills.forEach(skill => {
+
+        const item = createPortfolioElement(
+            "li",
+            "skill-tag",
+            skill
+        );
+
+        list.appendChild(item);
+    });
+
+    return list;
+}
+
+
+/* ----------------------------------------------------------
+   06.5. Technical Skill Cards
+---------------------------------------------------------- */
+
+function createSkillCard(category) {
+
+    const card = createPortfolioElement(
+        "article",
+        "skill-card"
+    );
+
+    const icon = createPortfolioElement(
+        "div",
+        "skill-icon"
+    );
+
+    icon.appendChild(
+        createSkillIcon(category.icon)
+    );
+
+    const title = createPortfolioElement(
+        "h3",
+        "skill-title",
+        category.title
+    );
+
+    card.append(icon, title);
+
+    if (
+        typeof category.description === "string" &&
+        category.description.trim()
+    ) {
+
+        const description = createPortfolioElement(
+            "p",
+            "skill-description",
+            category.description
+        );
+
+        card.appendChild(description);
+    }
+
+    card.appendChild(
+        createSkillTags(category.skills)
+    );
+
+    return card;
+}
+
+
+/* ----------------------------------------------------------
+   06.6. Currently Learning Groups
+---------------------------------------------------------- */
+
+function createLearningGroup(group) {
+
+    const card = createPortfolioElement(
+        "article",
+        "learning-card"
+    );
+
+    const header = createPortfolioElement(
+        "div",
+        "learning-card-header"
+    );
+
+    const icon = createPortfolioElement(
+        "div",
+        "learning-icon"
+    );
+
+    icon.appendChild(
+        createSkillIcon(group.icon)
+    );
+
+    const title = createPortfolioElement(
+        "h4",
+        "learning-card-title",
+        group.title
+    );
+
+    header.append(icon, title);
+
+    const skills = createSkillTags(
+        group.skills
+    );
+
+    card.append(header, skills);
+
+    return card;
+}
+
+
+/* ----------------------------------------------------------
+   06.7. Currently Learning Section
+---------------------------------------------------------- */
+
+function createCurrentlyLearning(learningData) {
+
+    if (
+        !learningData ||
+        !Array.isArray(learningData.groups)
+    ) {
+        return null;
+    }
+
+    const validGroups = learningData.groups.filter(
+        isValidSkillCategory
+    );
+
+    if (validGroups.length === 0) {
+        return null;
+    }
+
+    const section = createPortfolioElement(
+        "section",
+        "learning-section"
+    );
+
+    section.setAttribute(
+        "aria-labelledby",
+        "learning-title"
+    );
+
+    const header = createPortfolioElement(
+        "div",
+        "learning-header"
+    );
+
+    const icon = createPortfolioElement(
+        "div",
+        "learning-header-icon"
+    );
+
+    icon.appendChild(
+        createSkillIcon("book-open")
+    );
+
+    const heading = createPortfolioElement(
+        "div",
+        "learning-heading"
+    );
+
+    const title = createPortfolioElement(
+        "h3",
+        "learning-title"
+    );
+
+    title.id = "learning-title";
+
+    title.textContent =
+        typeof learningData.title === "string"
+            ? learningData.title
+            : "Currently Learning";
+
+    const accent = createPortfolioElement(
+        "span",
+        "learning-title-accent",
+        "."
+    );
+
+    title.appendChild(accent);
+
+    heading.appendChild(title);
+
+    if (
+        typeof learningData.description === "string" &&
+        learningData.description.trim()
+    ) {
+
+        const description = createPortfolioElement(
+            "p",
+            "learning-description",
+            learningData.description
+        );
+
+        heading.appendChild(description);
+    }
+
+    header.append(icon, heading);
+
+    const grid = createPortfolioElement(
+        "div",
+        "learning-grid"
+    );
+
+    validGroups.forEach(group => {
+
+        grid.appendChild(
+            createLearningGroup(group)
+        );
+    });
+
+    section.append(header, grid);
+
+    return section;
+}
+
+
+/* ==========================================================
+   07. TECHNICAL SKILLS RENDERING
+========================================================== */
+
+function renderTechnicalSkills(data, container) {
+
+    const categories = data.categories.filter(
+        isValidSkillCategory
+    );
+
+    const fragment = document.createDocumentFragment();
+
+    if (categories.length > 0) {
+
+        const grid = createPortfolioElement(
+            "div",
+            "skills-grid"
+        );
+
+        categories.forEach(category => {
+
+            grid.appendChild(
+                createSkillCard(category)
+            );
+        });
+
+        fragment.appendChild(grid);
+    }
+
+    const learningSection = createCurrentlyLearning(
+        data.currentlyLearning
+    );
+
+    if (learningSection) {
+
+        fragment.appendChild(learningSection);
+    }
+
+    if (
+        categories.length === 0 &&
+        !learningSection
+    ) {
+
+        const message = createPortfolioElement(
+            "p",
+            "skills-empty",
+            "Technical skills will be added here."
+        );
+
+        fragment.appendChild(message);
+    }
+
+    container.replaceChildren(fragment);
+}
+
+
+/* ==========================================================
+   08. ASYNCHRONOUS SKILLS DATA LOADING
+========================================================== */
+
+async function loadTechnicalSkills() {
+
+    const container = document.getElementById(
+        "skills-content"
+    );
+
+    const statusMessage = document.getElementById(
+        "skills-status"
+    );
+
+    // Stop safely if the skills section does not exist.
+
+    if (!container) {
+        return;
+    }
+
+    container.setAttribute("aria-busy", "true");
+
+    if (statusMessage) {
+
+        statusMessage.hidden = false;
+
+        statusMessage.textContent =
+            "Loading technical skills...";
+    }
+
+    try {
+
+        // JSON files must be served through HTTP or HTTPS.
+
+        if (window.location.protocol === "file:") {
+
+            throw new Error(
+                "Use a local HTTP server to load skills data."
+            );
+        }
+
+        const response = await fetch(
+            portfolioDataConfig.skillsPath
+        );
+
+        if (!response.ok) {
+
+            throw new Error(
+                `Skills request failed: ${response.status}`
+            );
+        }
+
+        const data = await response.json();
+
+        if (
+            !data ||
+            !Array.isArray(data.categories)
+        ) {
+
+            throw new Error(
+                "Invalid technical skills data structure."
+            );
+        }
+
+        renderTechnicalSkills(
+            data,
+            container
+        );
+
+        if (statusMessage) {
+
+            statusMessage.textContent = "";
+            statusMessage.hidden = true;
+        }
+
+    } catch (error) {
+
+        console.error(
+            "Unable to load technical skills:",
+            error
+        );
+
+        container.replaceChildren();
+
+        const message = createPortfolioElement(
+            "p",
+            "skills-error",
+            "Technical skills are temporarily unavailable. Please refer to my About Me section."
+        );
+
+        container.appendChild(message);
+
+        if (statusMessage) {
+
+            statusMessage.textContent = "";
+            statusMessage.hidden = true;
+        }
+
+    } finally {
+
+        container.setAttribute(
+            "aria-busy",
+            "false"
+        );
+    }
+}
+
+
+/* ==========================================================
+   09. INITIALIZATION
 ========================================================== */
 
 function initializePortfolioData() {
 
+    // Load featured programming projects.
+
     loadFeaturedProjects();
+
+
+    // Load technical skills and current learning.
+
+    loadTechnicalSkills();
 }
 
+
+// Initialize after the HTML document is available.
 
 if (document.readyState === "loading") {
 

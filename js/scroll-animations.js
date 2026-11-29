@@ -8,8 +8,9 @@
    02. Animation Registration
    03. About Me Animations
    04. Featured Project Animations
-   05. Dynamic Content Detection
-   06. Initialization
+   05. Dynamic Project Content Detection
+   06. Technical Skills Animations
+   07. Initialization
 ========================================================== */
 
 "use strict";
@@ -249,7 +250,7 @@
 
 
     /* ======================================================
-       05. DYNAMIC CONTENT DETECTION
+       05. DYNAMIC PROJECT CONTENT DETECTION
     ====================================================== */
 
     /**
@@ -268,6 +269,7 @@
         if (!projectsContainer) {
             return;
         }
+
 
         // Register any projects that already exist.
 
@@ -309,7 +311,114 @@
 
 
     /* ======================================================
-       06. INITIALIZATION
+       06. TECHNICAL SKILLS ANIMATIONS
+    ====================================================== */
+
+
+    /* ------------------------------------------------------
+       06.1. Skill Card Registration
+    ------------------------------------------------------ */
+
+    /**
+     * Register technical skill cards and learning groups
+     * using staggered upward reveal animations.
+     */
+
+    function registerSkillsAnimations() {
+
+        // Technical skill cards:
+        // reveal individually with staggered timing.
+
+        registerGroup(
+            "#skills-content .skill-card",
+            "up",
+            90
+        );
+
+
+        // Currently Learning introduction.
+
+        registerReveal(
+            document.querySelector(
+                "#skills-content .learning-header"
+            ),
+            "up",
+            0
+        );
+
+
+        // Individual learning groups.
+
+        registerGroup(
+            "#skills-content .learning-card",
+            "up",
+            100
+        );
+    }
+
+
+    /* ------------------------------------------------------
+       06.2. Dynamic Skills Content Detection
+    ------------------------------------------------------ */
+
+    /**
+     * Detect skill cards generated asynchronously
+     * from data/skills.json.
+     */
+
+    function observeDynamicSkills() {
+
+        const skillsContainer = document.getElementById(
+            "skills-content"
+        );
+
+        if (!skillsContainer) {
+            return;
+        }
+
+
+        // Register skills that already exist.
+
+        registerSkillsAnimations();
+
+
+        // Progressive enhancement for older browsers.
+
+        if (!("MutationObserver" in window)) {
+            return;
+        }
+
+
+        // Detect dynamically generated skill components.
+
+        const skillsObserver = new MutationObserver(
+            mutations => {
+
+                const hasNewContent = mutations.some(
+                    mutation =>
+                        mutation.addedNodes.length > 0
+                );
+
+                if (hasNewContent) {
+
+                    registerSkillsAnimations();
+                }
+            }
+        );
+
+
+        skillsObserver.observe(
+            skillsContainer,
+            {
+                childList: true,
+                subtree: true
+            }
+        );
+    }
+
+
+    /* ======================================================
+       07. INITIALIZATION
     ====================================================== */
 
     function initializeScrollAnimations() {
@@ -332,6 +441,8 @@
             return;
         }
 
+
+        // Create the shared scroll animation observer.
 
         revealObserver = new IntersectionObserver(
             handleIntersections,
@@ -364,6 +475,11 @@
             document.querySelector(".projects-footer"),
             "up"
         );
+
+
+        // Technical Skills section.
+
+        observeDynamicSkills();
 
 
         // Contact section.
